@@ -1,0 +1,4310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#faf7ff">
+<meta name="color-scheme" content="light">
+<title>OUR BTS MEMORY · 紫海相册</title>
+<style>
+  :root{
+    --violet-950:#1e0b3a;
+    --violet-900:#2e1065;
+    --violet-800:#4c1d95;
+    --violet-700:#6d28d9;
+    --violet-600:#7c3aed;
+    --violet-500:#8b5cf6;
+    --violet-400:#a78bfa;
+    --violet-300:#c4b5fd;
+    --violet-200:#ddd6fe;
+    --violet-100:#ede9fe;
+    --ink:#2b1646;
+    --muted:#7a6a91;
+    --bg:#faf7ff;
+    --serif:"Bodoni MT","Didot","Playfair Display","Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    --gap:22px;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;scrollbar-gutter:stable;}
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--bg);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    pointer-events:none;
+    background:
+      radial-gradient(900px 560px at 10% -6%, rgba(196,181,253,.52), transparent 64%),
+      radial-gradient(720px 520px at 94% 2%, rgba(244,114,182,.13), transparent 64%),
+      radial-gradient(1000px 760px at 50% 108%, rgba(167,139,250,.24), transparent 70%),
+      linear-gradient(180deg,#fbf8ff 0%,#faf7ff 46%,#f7f2ff 100%);
+  }
+  body.lightbox-open,
+  body.delete-open,
+  body.sheet-open{overflow:hidden;}
+  ::selection{background:rgba(167,139,250,.34);color:var(--violet-950);}
+  img{max-width:100%;}
+  button{font:inherit;}
+  button:focus-visible,
+  [role="button"]:focus-visible{
+    outline:2px solid var(--violet-500);
+    outline-offset:4px;
+  }
+  ::-webkit-scrollbar{width:10px;}
+  ::-webkit-scrollbar-track{background:#f6f0ff;}
+  ::-webkit-scrollbar-thumb{background:#cbbcf0;border-radius:99px;border:2px solid #f6f0ff;}
+  ::-webkit-scrollbar-thumb:hover{background:#b39ae8;}
+
+  /* ============ HEADER ============ */
+  .site-header{
+    max-width:1180px;
+    margin:0 auto;
+    padding:32px 32px 44px;
+  }
+  .header-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+    font-size:10.5px;
+    font-weight:600;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    color:var(--muted);
+    animation:fadeUp .9s cubic-bezier(.2,.7,.2,1) .05s backwards;
+  }
+  .brand{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    color:var(--violet-900);
+    white-space:nowrap;
+  }
+  .brand-dot{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--violet-500);
+    box-shadow:0 0 0 4px rgba(139,92,246,.13),0 0 18px rgba(139,92,246,.55);
+  }
+  .since{
+    padding:7px 14px;
+    border:1px solid rgba(109,40,217,.14);
+    border-radius:999px;
+    background:rgba(255,255,255,.55);
+    -webkit-backdrop-filter:blur(10px);
+    backdrop-filter:blur(10px);
+    white-space:nowrap;
+  }
+  .hero{
+    text-align:center;
+    padding-top:58px;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    margin:0 0 20px;
+    color:var(--violet-600);
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:.34em;
+    text-transform:uppercase;
+    animation:fadeUp .9s cubic-bezier(.2,.7,.2,1) .16s backwards;
+  }
+  .eyebrow svg{width:13px;height:13px;flex:none;filter:drop-shadow(0 2px 6px rgba(124,58,237,.35));}
+  .hero h1{
+    margin:0;
+    color:var(--violet-950);
+    font-family:var(--serif);
+    font-size:clamp(1.75rem,6.8vw,5.4rem);
+    font-weight:500;
+    line-height:1.02;
+    letter-spacing:.075em;
+    text-transform:uppercase;
+    filter:drop-shadow(0 18px 34px rgba(109,40,217,.14));
+    animation:fadeUp 1s cubic-bezier(.2,.7,.2,1) .26s backwards;
+  }
+  @supports ((-webkit-background-clip:text) or (background-clip:text)){
+    .hero h1{
+      background:linear-gradient(108deg,#3b0f76 0%,#6d28d9 46%,#a855f7 78%,#c084fc 100%);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+  }
+  .hero-divider{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    margin:24px 0 20px;
+    animation:fadeUp .9s cubic-bezier(.2,.7,.2,1) .38s backwards;
+  }
+  .hero-divider span{
+    display:block;
+    width:54px;height:1px;
+    background:linear-gradient(90deg,transparent,#c4b5fd);
+  }
+  .hero-divider span:last-child{
+    background:linear-gradient(90deg,#c4b5fd,transparent);
+  }
+  .hero-divider svg{width:14px;height:14px;color:var(--violet-500);}
+  .subtitle{
+    margin:0;
+    color:var(--muted);
+    font-size:14px;
+    letter-spacing:.12em;
+    line-height:1.9;
+    animation:fadeUp .9s cubic-bezier(.2,.7,.2,1) .48s backwards;
+  }
+  .hero-actions{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-top:30px;
+    animation:fadeUp .9s cubic-bezier(.2,.7,.2,1) .6s backwards;
+  }
+  .btn-primary{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:15px 27px;
+    border:0;
+    border-radius:999px;
+    cursor:pointer;
+    color:#fff;
+    font-size:13.5px;
+    font-weight:600;
+    letter-spacing:.08em;
+    background:linear-gradient(132deg,#5b21b6 0%,#7c3aed 48%,#a855f7 100%);
+    box-shadow:
+      0 16px 32px -12px rgba(91,33,182,.7),
+      0 2px 0 rgba(255,255,255,.18) inset;
+    transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,filter .28s;
+  }
+  .btn-primary svg{width:17px;height:17px;flex:none;}
+  .btn-primary:hover{
+    transform:translateY(-2px);
+    filter:saturate(1.08) brightness(1.04);
+    box-shadow:
+      0 22px 40px -14px rgba(91,33,182,.78),
+      0 2px 0 rgba(255,255,255,.2) inset;
+  }
+  .btn-primary:active{transform:translateY(0) scale(.985);}
+  .local-note{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    color:#8f7fa5;
+    font-size:11.5px;
+    letter-spacing:.06em;
+  }
+  .local-note svg{width:13px;height:13px;flex:none;color:#a78bfa;}
+
+  /* ============ GALLERY ============ */
+  .gallery-wrap{
+    width:100%;
+    max-width:1440px;
+    margin:0 auto;
+    padding:8px 32px 92px;
+  }
+  .gallery-toolbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    margin-bottom:24px;
+    padding:0 4px 18px;
+    border-bottom:1px solid rgba(109,40,217,.1);
+  }
+  .gallery-title{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    flex-wrap:wrap;
+    margin:0;
+    font-family:var(--serif);
+    font-size:clamp(18px,2vw,24px);
+    font-weight:500;
+    letter-spacing:.13em;
+    color:var(--violet-950);
+  }
+  .count-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:6px 11px;
+    border-radius:999px;
+    background:rgba(139,92,246,.1);
+    color:var(--violet-700);
+    font-family:var(--sans);
+    font-size:9.5px;
+    font-weight:700;
+    letter-spacing:.16em;
+  }
+  .count-pill b{font-size:11px;letter-spacing:.06em;}
+  .toolbar-note{
+    color:#9b8aaf;
+    font-size:10px;
+    font-weight:600;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    white-space:nowrap;
+  }
+
+  .gallery{
+    column-count:4;
+    column-gap:var(--gap);
+  }
+
+  /* ---- add card ---- */
+  .add-card{
+    display:flex;
+    width:100%;
+    min-height:270px;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    margin:0 0 var(--gap);
+    padding:26px 20px;
+    border:1.5px dashed #c9b7ef;
+    border-radius:20px;
+    background:rgba(255,255,255,.46);
+    color:var(--violet-900);
+    text-align:center;
+    cursor:pointer;
+    break-inside:avoid;
+    -webkit-column-break-inside:avoid;
+    page-break-inside:avoid;
+    transition:border-color .3s,background .3s,transform .3s,box-shadow .3s;
+    animation:rise .85s cubic-bezier(.2,.7,.2,1) .1s backwards;
+  }
+  .add-card:hover{
+    border-color:var(--violet-400);
+    background:rgba(255,255,255,.82);
+    transform:translateY(-3px);
+    box-shadow:0 22px 44px -26px rgba(91,33,182,.42);
+  }
+  .add-card.is-dragging{
+    border-color:var(--violet-600);
+    background:rgba(237,233,254,.92);
+    box-shadow:0 0 0 4px rgba(139,92,246,.12),0 24px 50px -24px rgba(91,33,182,.5);
+  }
+  .add-icon{
+    display:grid;
+    place-items:center;
+    width:58px;height:58px;
+    margin-bottom:4px;
+    border-radius:50%;
+    color:#fff;
+    background:linear-gradient(135deg,#6d28d9,#a855f7);
+    box-shadow:0 12px 24px -10px rgba(109,40,217,.66),0 1px 0 rgba(255,255,255,.28) inset;
+    transition:transform .3s;
+  }
+  .add-card:hover .add-icon{transform:rotate(90deg) scale(1.04);}
+  .add-icon svg{width:25px;height:25px;}
+  .add-title{
+    font-size:15px;
+    font-weight:600;
+    letter-spacing:.08em;
+  }
+  .add-hint{
+    font-size:11.5px;
+    color:#8f7fa5;
+    letter-spacing:.03em;
+  }
+  .add-sub{
+    margin-top:2px;
+    font-size:9px;
+    font-weight:600;
+    letter-spacing:.14em;
+    color:#b0a2c2;
+    text-transform:uppercase;
+  }
+
+  /* ---- photo card ---- */
+  .photo-card{
+    position:relative;
+    display:block;
+    width:100%;
+    margin:0 0 var(--gap);
+    overflow:hidden;
+    border-radius:18px;
+    background:#fff;
+    cursor:zoom-in;
+    -webkit-touch-callout:none;
+    box-shadow:
+      0 2px 4px rgba(57,23,105,.05),
+      0 18px 40px -22px rgba(57,23,105,.42);
+    break-inside:avoid;
+    -webkit-column-break-inside:avoid;
+    page-break-inside:avoid;
+    transform:translateZ(0);
+    transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;
+    animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards;
+  }
+  .photo-card img{
+    display:block;
+    width:100%;
+    height:auto;
+    transition:transform .75s cubic-bezier(.16,.72,.2,1);
+    -webkit-user-select:none;
+    user-select:none;
+  }
+  .photo-card::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.32);
+    pointer-events:none;
+  }
+  .photo-overlay{
+    position:absolute;
+    inset:0;
+    z-index:2;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    gap:5px;
+    padding:20px 18px;
+    color:#fff;
+    opacity:0;
+    background:linear-gradient(to top,rgba(28,11,51,.88) 0%,rgba(42,17,74,.42) 45%,rgba(42,17,74,.04) 74%,transparent 100%);
+    transition:opacity .36s ease;
+    pointer-events:none;
+  }
+  .overlay-eyebrow{
+    font-size:8px;
+    font-weight:700;
+    letter-spacing:.26em;
+    text-transform:uppercase;
+    color:rgba(226,212,255,.78);
+    transform:translateY(6px);
+    transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .4s;
+  }
+  .overlay-title{
+    font-size:16px;
+    font-weight:600;
+    letter-spacing:.035em;
+    line-height:1.45;
+    text-shadow:0 2px 14px rgba(0,0,0,.3);
+    transform:translateY(9px);
+    transition:transform .42s cubic-bezier(.2,.8,.2,1);
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+  }
+  .overlay-hint{
+    margin-top:6px;
+    font-size:9.5px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:rgba(232,222,255,.72);
+    transform:translateY(9px);
+    transition:transform .42s cubic-bezier(.2,.8,.2,1);
+  }
+  .photo-card:focus-visible .photo-overlay{opacity:1;}
+  .photo-card:focus-visible .overlay-title,
+  .photo-card:focus-visible .overlay-hint,
+  .photo-card:focus-visible .overlay-eyebrow{transform:none;}
+
+  @media (hover:hover) and (pointer:fine){
+    .photo-card:hover{
+      transform:translateY(-4px);
+      box-shadow:
+        0 3px 6px rgba(57,23,105,.05),
+        0 28px 54px -24px rgba(57,23,105,.52);
+    }
+    .photo-card:hover img{transform:scale(1.055);}
+    .photo-card:hover .photo-overlay{opacity:1;}
+    .photo-card:hover .overlay-title,
+    .photo-card:hover .overlay-hint,
+    .photo-card:hover .overlay-eyebrow{transform:none;}
+  }
+
+  @media (hover:none){
+    .photo-overlay{
+      opacity:1;
+      background:linear-gradient(to top,rgba(28,11,51,.76) 0%,rgba(42,17,74,.18) 42%,transparent 64%);
+      padding:14px 13px;
+    }
+    .overlay-eyebrow{display:none;}
+    .overlay-title{
+      font-size:13px;
+      transform:none;
+      text-shadow:0 1px 10px rgba(0,0,0,.4);
+    }
+    .overlay-hint{display:none;}
+  }
+
+  /* ---- delete control ---- */
+  .card-delete{
+    position:absolute;
+    top:10px;
+    right:10px;
+    z-index:4;
+    display:grid;
+    place-items:center;
+    width:34px;
+    height:34px;
+    padding:0;
+    border:1px solid rgba(255,255,255,.28);
+    border-radius:50%;
+    background:rgba(24,9,44,.56);
+    color:#fff;
+    cursor:pointer;
+    opacity:0;
+    transform:translateY(-4px) scale(.9);
+    -webkit-backdrop-filter:blur(9px);
+    backdrop-filter:blur(9px);
+    transition:opacity .25s ease,transform .25s ease,background .25s,border-color .25s;
+  }
+  .card-delete svg{width:15px;height:15px;}
+  .photo-card:hover .card-delete,
+  .photo-card:focus-within .card-delete{
+    opacity:1;
+    transform:none;
+  }
+  .card-delete:hover{
+    background:rgba(157,23,77,.92);
+    border-color:rgba(255,205,228,.62);
+    transform:scale(1.06);
+  }
+  .card-delete:focus-visible{
+    opacity:1;
+    transform:none;
+    outline:2px solid #f5d0fe;
+    outline-offset:2px;
+  }
+  .card-delete:active{transform:scale(.94);}
+  @media (hover:none){
+    .card-delete{opacity:1;transform:none;}
+  }
+
+  /* ---- 心情注脚（BEM，作用域只在 photo-note 内） ---- */
+  .photo-card__media{
+    position:relative;
+    overflow:hidden;
+    background:#0d0618;
+  }
+  .photo-card.has-note .photo-card__media{
+    border-radius:inherit;
+    border-bottom-left-radius:0;
+    border-bottom-right-radius:0;
+  }
+  .photo-card.has-note .photo-card__media img{
+    border-bottom-left-radius:0;
+    border-bottom-right-radius:0;
+  }
+
+  .photo-note{
+    position:relative;
+    z-index:4;
+    display:grid;
+    gap:3px;
+    padding:10px 12px 11px;
+    color:#f4efff;
+    background:rgba(0,0,0,.30);
+    border-top:1px solid rgba(255,255,255,.12);
+    cursor:text;
+    -webkit-backdrop-filter:blur(14px) saturate(125%);
+    backdrop-filter:blur(14px) saturate(125%);
+  }
+  .photo-note__view{
+    display:block;
+    width:100%;
+    min-height:32px;
+    padding:0;
+    border:0;
+    border-radius:6px;
+    background:transparent;
+    color:inherit;
+    font:inherit;
+    text-align:left;
+    cursor:text;
+  }
+  .photo-note__view[hidden]{display:none!important;}
+  .photo-note__view:focus-visible{
+    outline:1px solid rgba(233,207,143,.72);
+    outline-offset:4px;
+  }
+  .photo-note__label{
+    display:block;
+    margin-bottom:3px;
+    color:rgba(233,207,143,.78);
+    font-size:8px;
+    font-weight:700;
+    letter-spacing:.18em;
+    line-height:1.3;
+    text-transform:uppercase;
+  }
+  .photo-note__text{
+    display:-webkit-box;
+    overflow:hidden;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:2;
+    color:#f4efff;
+    font-size:12.5px;
+    line-height:1.6;
+    letter-spacing:.015em;
+    white-space:pre-wrap;
+  }
+  .photo-note__text.is-empty{
+    color:rgba(242,235,255,.52);
+    font-style:italic;
+  }
+  .photo-note__input{
+    display:block;
+    width:100%;
+    min-height:44px;
+    max-height:140px;
+    padding:0;
+    border:0;
+    outline:0;
+    resize:none;
+    overflow-y:auto;
+    background:transparent;
+    color:#fff;
+    font:inherit;
+    font-size:13px;
+    line-height:1.6;
+    letter-spacing:.015em;
+    caret-color:#f1d38a;
+  }
+  .photo-note__input[hidden]{display:none!important;}
+  .photo-note__input::placeholder{
+    color:rgba(242,235,255,.5);
+    font-style:italic;
+  }
+  .photo-note__input:focus-visible{
+    outline:1px solid rgba(233,207,143,.64);
+    outline-offset:4px;
+    border-radius:4px;
+  }
+  .photo-note__state{
+    min-height:0;
+    color:#d8c8ff;
+    font-size:9px;
+    line-height:1.4;
+    letter-spacing:.04em;
+  }
+  .photo-note__state:empty{display:none;}
+  .photo-note__state.is-error{color:#fecdd3;}
+
+  @media (max-width:760px){
+    .photo-note{
+      padding:11px 13px 12px;
+      background:rgba(0,0,0,.34);
+    }
+    .photo-note__view{min-height:44px;}
+    .photo-note__text{font-size:13px;line-height:1.65;}
+    .photo-note__input{
+      min-height:48px;
+      font-size:16px;
+      line-height:1.55;
+    }
+    .photo-note__label{font-size:8.5px;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .photo-note,.photo-note__input{transition:none;}
+  }
+
+  .photo-card.is-removing{
+    pointer-events:none;
+    animation:cardOut .42s cubic-bezier(.4,0,.2,1) forwards;
+  }
+
+  /* ---- delete confirmation ---- */
+  .delete-layer{
+    position:fixed;
+    inset:0;
+    z-index:1400;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    visibility:hidden;
+    opacity:0;
+    transition:opacity .26s ease,visibility .26s;
+  }
+  .delete-layer.open{visibility:visible;opacity:1;}
+  .delete-backdrop{
+    position:absolute;
+    inset:0;
+    background:rgba(14,5,28,.64);
+    -webkit-backdrop-filter:blur(9px) saturate(115%);
+    backdrop-filter:blur(9px) saturate(115%);
+  }
+  .delete-card{
+    position:relative;
+    z-index:1;
+    width:min(92vw,430px);
+    padding:30px 28px 24px;
+    border:1px solid rgba(131,78,205,.16);
+    border-radius:25px;
+    background:linear-gradient(165deg,#fff 0%,#fbf7ff 72%,#f7efff 100%);
+    box-shadow:0 34px 100px rgba(37,12,72,.42);
+    text-align:center;
+    transform:translateY(14px) scale(.97);
+    transition:transform .34s cubic-bezier(.2,.8,.2,1);
+  }
+  .delete-layer.open .delete-card{transform:none;}
+  .delete-icon{
+    display:grid;
+    place-items:center;
+    width:52px;
+    height:52px;
+    margin:0 auto 15px;
+    border:1px solid rgba(190,24,93,.16);
+    border-radius:50%;
+    background:radial-gradient(circle at 36% 28%,#fff 0%,#fce7f3 55%,#fbcfe8 100%);
+    color:#9d174d;
+    box-shadow:0 12px 30px -12px rgba(157,23,77,.5);
+  }
+  .delete-icon svg{width:22px;height:22px;}
+  .delete-eyebrow{
+    margin:0 0 7px;
+    font-size:8.5px;
+    font-weight:700;
+    letter-spacing:.28em;
+    color:#a78bfa;
+    text-transform:uppercase;
+  }
+  .delete-title{
+    margin:0;
+    font-family:"Cormorant Garamond","Noto Serif SC",Georgia,serif;
+    font-size:25px;
+    font-weight:600;
+    line-height:1.25;
+    color:#2d154d;
+    letter-spacing:.01em;
+  }
+  .delete-text{
+    margin:10px auto 0;
+    max-width:320px;
+    font-size:12.5px;
+    line-height:1.8;
+    color:#6c5a82;
+    overflow-wrap:anywhere;
+  }
+  .delete-text b{color:#4c2a72;font-weight:600;}
+  .delete-actions{
+    display:flex;
+    gap:10px;
+    margin-top:22px;
+  }
+  .delete-btn{
+    flex:1;
+    min-height:43px;
+    border-radius:999px;
+    font-family:inherit;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.07em;
+    cursor:pointer;
+    transition:transform .2s,box-shadow .2s,opacity .2s,background .2s;
+  }
+  .delete-btn:active{transform:scale(.97);}
+  .delete-btn:disabled{opacity:.55;cursor:wait;transform:none;}
+  .delete-btn-ghost{
+    border:1px solid rgba(109,70,155,.2);
+    background:#fff;
+    color:#6d4a91;
+  }
+  .delete-btn-ghost:hover{background:#f7f0ff;border-color:rgba(139,92,246,.4);}
+  .delete-btn-danger{
+    border:1px solid rgba(157,23,77,.16);
+    background:linear-gradient(135deg,#a21c5c 0%,#7e1d52 100%);
+    color:#fff;
+    box-shadow:0 12px 26px -14px rgba(157,23,77,.9);
+  }
+  .delete-btn-danger:hover{
+    background:linear-gradient(135deg,#b21f66 0%,#8b1e5a 100%);
+    box-shadow:0 14px 30px -13px rgba(157,23,77,.95);
+  }
+  .delete-btn:focus-visible{outline:2px solid #c084fc;outline-offset:3px;}
+  @media (max-width:520px){
+    .delete-layer{padding:18px;}
+    .delete-card{padding:26px 20px 20px;border-radius:22px;}
+    .delete-title{font-size:22px;}
+    .delete-actions{gap:8px;}
+  }
+
+  /* ============ FOOTER ============ */
+  .site-footer{
+    padding:0 24px 48px;
+    text-align:center;
+    animation:fadeUp 1s ease .7s backwards;
+  }
+  .footer-main{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    margin:0 0 8px;
+    color:var(--violet-700);
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+  }
+  .footer-main svg{width:11px;height:11px;color:var(--violet-500);}
+  .footer-sub{
+    margin:0;
+    color:#a294b4;
+    font-size:10.5px;
+    letter-spacing:.05em;
+    line-height:1.8;
+  }
+
+  /* ============ LIGHTBOX ============ */
+  .lightbox{
+    position:fixed;
+    inset:0;
+    z-index:1300;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    visibility:hidden;
+    opacity:0;
+    touch-action:none;
+    transition:opacity .34s ease,visibility .34s;
+  }
+  .lightbox.open{visibility:visible;opacity:1;}
+  .lightbox-backdrop{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.9);
+    -webkit-backdrop-filter:blur(10px);
+    backdrop-filter:blur(10px);
+  }
+  .lb-figure{
+    position:relative;
+    z-index:2;
+    display:flex;
+    max-width:100%;
+    max-height:100vh;
+    margin:0;
+    flex-direction:column;
+    align-items:center;
+    gap:16px;
+    padding:0 76px;
+    transform:translateY(12px) scale(.985);
+    transition:transform .42s cubic-bezier(.2,.8,.2,1);
+  }
+  .lightbox.open .lb-figure{transform:none;}
+  .lb-image{
+    display:block;
+    width:auto;
+    max-width:100%;
+    max-height:76vh;
+    height:auto;
+    border-radius:14px;
+    object-fit:contain;
+    background:#0a0612;
+    box-shadow:0 34px 100px rgba(0,0,0,.7);
+    opacity:0;
+    transform-origin:center center;
+    touch-action:none;
+    will-change:transform;
+    transition:opacity .3s ease,transform .28s cubic-bezier(.2,.8,.2,1);
+  }
+  .lb-image.is-ready{opacity:1;}
+  .lb-image.is-zoomed{cursor:grab;}
+  .lightbox.is-gesturing .lb-figure,
+  .lightbox.is-gesturing .lb-image{transition:none;}
+  .lb-caption{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:16px;
+    max-width:100%;
+    color:#fff;
+  }
+  .lb-title{
+    max-width:76vw;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    font-size:13.5px;
+    letter-spacing:.055em;
+    color:#f5efff;
+  }
+  .lb-counter{
+    flex:none;
+    padding-left:16px;
+    border-left:1px solid rgba(255,255,255,.2);
+    color:rgba(237,228,255,.54);
+    font-size:9.5px;
+    font-weight:600;
+    letter-spacing:.2em;
+  }
+  .lb-close,
+  .lb-nav{
+    position:absolute;
+    z-index:3;
+    display:grid;
+    place-items:center;
+    border:1px solid rgba(255,255,255,.16);
+    border-radius:50%;
+    background:rgba(255,255,255,.08);
+    color:#fff;
+    cursor:pointer;
+    -webkit-backdrop-filter:blur(10px);
+    backdrop-filter:blur(10px);
+    transition:background .25s,border-color .25s,transform .25s;
+  }
+  .lb-close{
+    top:22px;right:22px;
+    width:48px;height:48px;
+    border-color:rgba(255,255,255,.34);
+    background:rgba(0,0,0,.58);
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  .lb-close svg{width:20px;height:20px;}
+  .lb-nav{
+    top:50%;
+    width:50px;height:50px;
+    transform:translateY(-50%);
+  }
+  .lb-nav svg{width:20px;height:20px;}
+  .lb-prev{left:24px;}
+  .lb-next{right:24px;}
+  .lb-close:hover,
+  .lb-nav:hover{
+    background:rgba(167,139,250,.32);
+    border-color:rgba(196,181,253,.5);
+  }
+  .lb-close:active{transform:scale(.94);}
+  .lb-nav:active{transform:translateY(-50%) scale(.94);}
+  .lb-nav[hidden]{display:none;}
+
+  /* ============ TOAST ============ */
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:max(28px,env(safe-area-inset-bottom));
+    z-index:1500;
+    max-width:calc(100vw - 32px);
+    padding:12px 21px;
+    border:1px solid rgba(196,181,253,.18);
+    border-radius:999px;
+    background:rgba(37,13,71,.93);
+    color:#f7f2ff;
+    font-size:12.5px;
+    letter-spacing:.045em;
+    text-align:center;
+    box-shadow:0 16px 44px rgba(24,8,48,.38);
+    -webkit-backdrop-filter:blur(12px);
+    backdrop-filter:blur(12px);
+    opacity:0;
+    visibility:hidden;
+    transform:translate(-50%,16px) scale(.98);
+    transition:opacity .3s,transform .3s,visibility .3s;
+    pointer-events:none;
+  }
+  .toast.show{
+    opacity:1;
+    visibility:visible;
+    transform:translate(-50%,0) scale(1);
+  }
+
+  /* ============ ANIMATIONS ============ */
+  @keyframes rise{
+    from{opacity:0;transform:translateY(24px) scale(.987);}
+    to{opacity:1;transform:translateY(0) scale(1);}
+  }
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(14px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  @keyframes cardOut{
+    0%{opacity:1;transform:scale(1) translateY(0);filter:blur(0);}
+    55%{opacity:.45;transform:scale(.94) translateY(5px);filter:blur(1px);}
+    100%{opacity:0;transform:scale(.82) translateY(10px);filter:blur(5px);}
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:1180px){
+    .gallery{column-count:3;}
+    .gallery-wrap{padding-left:26px;padding-right:26px;}
+    .site-header{padding-left:28px;padding-right:28px;}
+  }
+  @media (max-width:760px){
+    :root{--gap:11px;}
+    .site-header{padding:22px 16px 32px;}
+    .header-top{font-size:9px;letter-spacing:.18em;}
+    .since{padding:6px 11px;}
+    .hero{padding-top:40px;}
+    .eyebrow{font-size:9px;letter-spacing:.26em;margin-bottom:16px;}
+    .hero h1{letter-spacing:.05em;}
+    .hero-divider{margin:18px 0 15px;}
+    .hero-divider span{width:36px;}
+    .subtitle{font-size:12px;letter-spacing:.06em;padding:0 10px;}
+    .hero-actions{gap:13px;margin-top:23px;flex-direction:column;}
+    .btn-primary{padding:14px 25px;font-size:13px;}
+    .local-note{font-size:10.5px;}
+    .gallery-wrap{padding:4px 10px 62px;}
+    .gallery{column-count:2;}
+    .gallery-toolbar{align-items:flex-start;padding:0 2px 14px;margin-bottom:14px;gap:10px;}
+    .gallery-title{font-size:17px;gap:8px;letter-spacing:.1em;}
+    .count-pill{font-size:8.5px;padding:5px 9px;letter-spacing:.1em;}
+    .count-pill b{font-size:10px;}
+    .toolbar-note{display:none;}
+    .add-card{min-height:190px;padding:15px 10px;border-radius:14px;gap:7px;}
+    .add-icon{width:44px;height:44px;margin-bottom:1px;}
+    .add-icon svg{width:20px;height:20px;}
+    .add-title{font-size:13px;}
+    .add-hint{font-size:10px;line-height:1.5;}
+    .add-sub{display:none;}
+    .photo-card{border-radius:13px;}
+    .photo-card::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);}
+    .photo-overlay{padding:12px 11px;gap:3px;}
+    .overlay-title{font-size:12.5px;line-height:1.4;}
+    .footer-main{font-size:8.5px;letter-spacing:.2em;}
+    .footer-sub{font-size:9.5px;letter-spacing:.02em;max-width:280px;margin:0 auto;}
+    .lb-figure{padding:0 14px;gap:12px;}
+    .lb-image{max-height:68vh;border-radius:10px;}
+    .lb-title{max-width:70vw;font-size:12px;}
+    .lb-counter{font-size:8.5px;padding-left:11px;}
+    .lb-close{top:12px;right:12px;width:40px;height:40px;}
+    .lb-nav{width:39px;height:39px;background:rgba(22,9,40,.45);}
+    .lb-nav svg{width:17px;height:17px;}
+    .lb-prev{left:7px;}
+    .lb-next{right:7px;}
+    .toast{font-size:11.5px;padding:11px 17px;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+      animation-duration:.001ms !important;
+      animation-delay:0ms !important;
+      transition-duration:.001ms !important;
+      scroll-behavior:auto !important;
+    }
+  }
+/* ==================================================================
+   BTS MEMORY — 全员区 / 成员专属区 双层架构
+   ================================================================== */
+
+/* ---------- 分类导航 ---------- */
+.category-nav{
+  position:relative;
+  display:flex;
+  gap:8px;
+  margin:24px -8px 0;
+  padding:12px 8px;
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+  scroll-snap-type:x proximity;
+  scrollbar-width:none;
+  border-top:1px solid rgba(109,40,217,.1);
+  border-bottom:1px solid rgba(109,40,217,.08);
+  background:linear-gradient(180deg,rgba(250,247,255,.94),rgba(250,247,255,.78));
+  -webkit-backdrop-filter:blur(16px) saturate(120%);
+  backdrop-filter:blur(16px) saturate(120%);
+}
+.category-nav::-webkit-scrollbar{display:none;}
+.category-pill{
+  flex:0 0 auto;
+  display:flex;
+  min-width:86px;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:3px;
+  padding:10px 14px;
+  border:1px solid rgba(109,40,217,.13);
+  border-radius:14px;
+  background:rgba(255,255,255,.56);
+  color:var(--violet-900);
+  text-align:left;
+  cursor:pointer;
+  scroll-snap-align:start;
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,border-color .25s,box-shadow .25s,color .25s;
+}
+.category-pill:hover{
+  transform:translateY(-1px);
+  border-color:rgba(139,92,246,.34);
+  background:rgba(255,255,255,.9);
+  box-shadow:0 10px 22px -18px rgba(76,29,149,.55);
+}
+.category-pill.is-active{
+  color:#fff;
+  border-color:transparent;
+  background:linear-gradient(135deg,#4c1d95 0%,#7c3aed 56%,#a855f7 100%);
+  box-shadow:0 12px 26px -14px rgba(76,29,149,.82);
+}
+.pill-label{
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.04em;
+  white-space:nowrap;
+}
+.category-pill[data-category="all"] .pill-label::before{
+  content:"";
+  display:inline-block;
+  width:5px;
+  height:5px;
+  margin-right:6px;
+  border-radius:50%;
+  background:currentColor;
+  vertical-align:2px;
+  opacity:.78;
+}
+.pill-en{
+  font-size:7.5px;
+  font-weight:600;
+  letter-spacing:.14em;
+  line-height:1.2;
+  color:#9b8aaf;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.category-pill.is-active .pill-en{color:rgba(255,255,255,.64);}
+
+/* 全员区里让“添加回忆”横跨所有瀑布流列 */
+.gallery > .add-card{
+  column-span:all;
+  break-inside:avoid;
+}
+
+/* ---------- 当前分类标题 ---------- */
+.view-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:24px;
+  margin-bottom:22px;
+  padding:14px 4px 20px;
+  border-bottom:1px solid rgba(109,40,217,.1);
+}
+.view-heading{min-width:0;}
+.view-eyebrow{
+  margin:0 0 7px;
+  color:var(--violet-600);
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+}
+.view-title{
+  margin:0;
+  color:var(--violet-950);
+  font-family:var(--serif);
+  font-size:clamp(26px,3.4vw,42px);
+  font-weight:500;
+  line-height:1.08;
+  letter-spacing:.06em;
+}
+.view-subtitle{
+  margin:7px 0 0;
+  color:var(--muted);
+  font-size:12.5px;
+  letter-spacing:.05em;
+  line-height:1.7;
+}
+.view-actions{
+  display:flex;
+  flex:none;
+  align-items:center;
+  gap:10px;
+  padding-bottom:2px;
+}
+.btn-soft{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:10px 16px;
+  border:1px solid rgba(109,40,217,.18);
+  border-radius:999px;
+  background:rgba(255,255,255,.72);
+  color:var(--violet-800);
+  font-size:11.5px;
+  font-weight:600;
+  letter-spacing:.04em;
+  cursor:pointer;
+  transition:transform .25s,background .25s,border-color .25s,box-shadow .25s;
+}
+.btn-soft svg{width:14px;height:14px;flex:none;}
+.btn-soft:hover{
+  transform:translateY(-1px);
+  border-color:rgba(139,92,246,.38);
+  background:#fff;
+  box-shadow:0 12px 24px -18px rgba(76,29,149,.6);
+}
+.view-panel[hidden]{display:none !important;}
+.view-panel{animation:viewIn .45s cubic-bezier(.2,.7,.2,1) both;}
+
+/* ---------- 成员横向轮播 ---------- */
+.member-panel{padding-bottom:28px;}
+.carousel-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:8px;
+  padding:0 4px;
+}
+.carousel-hint{
+  margin:0;
+  color:#9b8aaf;
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+.carousel-controls{display:flex;gap:8px;}
+.carousel-btn{
+  display:grid;
+  width:40px;
+  height:40px;
+  place-items:center;
+  border:1px solid rgba(109,40,217,.16);
+  border-radius:50%;
+  background:rgba(255,255,255,.72);
+  color:var(--violet-800);
+  cursor:pointer;
+  transition:background .25s,border-color .25s,transform .25s,opacity .25s;
+}
+.carousel-btn svg{width:17px;height:17px;}
+.carousel-btn:hover:not(:disabled){
+  background:#fff;
+  border-color:rgba(139,92,246,.4);
+  transform:translateY(-1px);
+}
+.carousel-btn:disabled{opacity:.28;cursor:not-allowed;}
+.carousel-viewport{
+  position:relative;
+  margin:0 -4px;
+  padding:2px 4px 6px;
+}
+.carousel-track{
+  display:flex;
+  align-items:flex-start;
+  gap:18px;
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  padding:4px 2px 18px;
+  scrollbar-width:thin;
+  scrollbar-color:#c9b7ef transparent;
+}
+.carousel-track:focus-visible{
+  outline:2px solid var(--violet-500);
+  outline-offset:5px;
+  border-radius:18px;
+}
+.carousel-track::-webkit-scrollbar{height:6px;}
+.carousel-track::-webkit-scrollbar-track{background:transparent;}
+.carousel-track::-webkit-scrollbar-thumb{
+  background:#cbbcf0;
+  border:0;
+  border-radius:99px;
+}
+.carousel-track .photo-card{
+  flex:0 0 clamp(240px,25vw,330px);
+  width:clamp(240px,25vw,330px);
+  margin:0;
+  scroll-snap-align:start;
+}
+.carousel-track .photo-card img{width:100%;height:auto;}
+.carousel-add{
+  flex:0 0 clamp(240px,25vw,330px);
+  width:clamp(240px,25vw,330px);
+  min-height:340px;
+  margin:0;
+  scroll-snap-align:start;
+}
+.carousel-progress{
+  height:3px;
+  margin:2px 4px 0;
+  overflow:hidden;
+  border-radius:999px;
+  background:rgba(139,92,246,.12);
+}
+.carousel-progress span{
+  display:block;
+  width:100%;
+  height:100%;
+  border-radius:inherit;
+  background:linear-gradient(90deg,#7c3aed,#c084fc);
+  transform:scaleX(0);
+  transform-origin:left center;
+  transition:transform .16s linear;
+}
+
+@keyframes viewIn{
+  from{opacity:0;transform:translateY(8px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1180px){
+  .category-nav{margin-left:-6px;margin-right:-6px;padding-left:6px;padding-right:6px;}
+  .carousel-track .photo-card,
+  .carousel-add{
+    flex-basis:clamp(230px,29vw,300px);
+    width:clamp(230px,29vw,300px);
+  }
+}
+
+@media (max-width:760px){
+  .category-nav{
+    gap:6px;
+    margin:18px -6px 0;
+    padding:10px 6px;
+  }
+  .category-pill{
+    min-width:72px;
+    padding:9px 11px;
+    border-radius:12px;
+  }
+  .pill-label{font-size:11px;}
+  .pill-en{display:none;}
+  .view-head{
+    align-items:flex-start;
+    gap:12px;
+    margin-bottom:16px;
+    padding:8px 2px 16px;
+  }
+  .view-eyebrow{font-size:8px;letter-spacing:.2em;}
+  .view-title{font-size:29px;}
+  .view-subtitle{font-size:11px;line-height:1.6;}
+  .view-actions{
+    flex-direction:column;
+    align-items:flex-end;
+    gap:7px;
+    padding-top:3px;
+  }
+  .btn-soft{padding:8px 12px;font-size:10.5px;}
+  .carousel-head{padding:0 2px;}
+  .carousel-hint{font-size:8.5px;letter-spacing:.1em;}
+  .carousel-controls{gap:6px;}
+  .carousel-btn{width:36px;height:36px;}
+  .carousel-track{gap:12px;padding-top:2px;padding-bottom:14px;}
+  .carousel-track .photo-card,
+  .carousel-add{
+    flex-basis:min(78vw,300px);
+    width:min(78vw,300px);
+  }
+  .carousel-add{min-height:245px;}
+  .carousel-progress{margin-left:2px;margin-right:2px;}
+}
+
+@media (max-width:420px){
+  .view-head{flex-direction:column;align-items:stretch;}
+  .view-actions{flex-direction:row;align-items:center;justify-content:space-between;}
+}
+
+  /* ============ MOBILE ACTION SHEET ============ */
+  .action-sheet-layer{
+    position:fixed;
+    inset:0;
+    z-index:1450;
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    visibility:hidden;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .24s ease,visibility .24s;
+  }
+  .action-sheet-layer.open{visibility:visible;opacity:1;pointer-events:auto;}
+  .action-sheet-backdrop{
+    position:absolute;
+    inset:0;
+    background:rgba(17,7,35,.58);
+    -webkit-backdrop-filter:blur(8px) saturate(110%);
+    backdrop-filter:blur(8px) saturate(110%);
+  }
+  .action-sheet{
+    position:relative;
+    z-index:1;
+    width:min(100%,560px);
+    padding:10px 18px calc(18px + env(safe-area-inset-bottom));
+    border:1px solid rgba(196,181,253,.24);
+    border-bottom:0;
+    border-radius:26px 26px 0 0;
+    background:linear-gradient(165deg,#fff 0%,#fbf7ff 66%,#f6efff 100%);
+    box-shadow:0 -22px 70px rgba(37,12,72,.34);
+    max-height:85dvh;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    transform:translateY(34px);
+    opacity:.6;
+    transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .3s;
+  }
+  .action-sheet-layer.open .action-sheet{transform:none;opacity:1;}
+  .sheet-grabber{
+    display:block;
+    width:38px;height:4px;
+    margin:0 auto 12px;
+    border-radius:99px;
+    background:rgba(109,40,217,.18);
+  }
+  .sheet-eyebrow{
+    margin:0 0 6px;
+    color:#8b5cf6;
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+  }
+  .sheet-title{
+    margin:0 0 16px;
+    overflow:hidden;
+    color:#2d154d;
+    font-family:var(--serif);
+    font-size:20px;
+    font-weight:600;
+    line-height:1.3;
+    white-space:nowrap;
+    text-overflow:ellipsis;
+  }
+  .sheet-actions{display:grid;gap:9px;}
+  .sheet-action{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    min-height:54px;
+    padding:0 16px;
+    border:1px solid rgba(109,40,217,.14);
+    border-radius:15px;
+    background:rgba(255,255,255,.85);
+    color:#3c1f66;
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:.03em;
+    text-align:left;
+    cursor:pointer;
+    transition:transform .2s,background .2s,border-color .2s;
+  }
+  .sheet-action svg{width:20px;height:20px;flex:none;color:#7c3aed;}
+  .sheet-action:active{transform:scale(.985);}
+  .sheet-action[hidden]{display:none !important;}
+  .sheet-action-danger{
+    border-color:rgba(157,23,77,.16);
+    background:linear-gradient(135deg,#a21c5c 0%,#7e1d52 100%);
+    color:#fff;
+    box-shadow:0 12px 26px -16px rgba(157,23,77,.82);
+  }
+  .sheet-action-danger svg{color:#ffe4f1;}
+  .sheet-cancel{
+    width:100%;
+    min-height:48px;
+    margin-top:10px;
+    border:0;
+    border-radius:14px;
+    background:transparent;
+    color:#7a6a91;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+  }
+  .sheet-cancel:active{background:rgba(139,92,246,.08);}
+
+  /* ============ MOBILE-FIRST TOUCH LAYER ============ */
+  @media (max-width:760px){
+    html{
+      -webkit-text-size-adjust:100%;
+      scrollbar-gutter:auto;
+    }
+    body{
+      font-size:14px;
+      -webkit-tap-highlight-color:transparent;
+    }
+
+    .site-header{padding:calc(16px + env(safe-area-inset-top)) 14px 22px;}
+    .category-nav{
+      position:sticky;
+      top:0;
+      z-index:40;
+      gap:8px;
+      flex-wrap:nowrap;
+      margin:14px -14px 0;
+      padding:max(8px,env(safe-area-inset-top)) 14px 8px;
+      scroll-padding:0 14px;
+      scroll-snap-type:x proximity;
+      -webkit-overflow-scrolling:touch;
+      background:rgba(250,247,255,.93);
+      box-shadow:0 10px 24px -24px rgba(46,16,101,.5);
+    }
+    .category-nav::-webkit-scrollbar{display:none;width:0;height:0;}
+    .category-pill{
+      min-width:44px;
+      min-height:44px;
+      justify-content:center;
+      align-items:center;
+      padding:8px 14px;
+      border-radius:12px;
+      text-align:center;
+      scroll-snap-align:start;
+    }
+    .pill-label{font-size:14px;line-height:1.2;}
+    .pill-en{display:none;}
+
+    .subtitle,
+    .view-subtitle,
+    .carousel-hint,
+    .footer-sub,
+    .delete-text,
+    .lb-title,
+    .toast{font-size:14px;line-height:1.65;}
+    .local-note{font-size:14px;line-height:1.5;}
+    .btn-primary{min-height:48px;font-size:14px;}
+    .btn-soft{min-width:44px;min-height:44px;padding:10px 14px;font-size:14px;}
+    .carousel-btn{width:44px;height:44px;min-width:44px;min-height:44px;}
+    .card-delete{top:8px;right:8px;width:44px;height:44px;}
+    .card-delete svg{width:18px;height:18px;}
+
+    .gallery-wrap{padding:4px 14px calc(56px + env(safe-area-inset-bottom));}
+    .gallery{column-count:2;column-gap:8px;}
+    .photo-card{margin-bottom:8px;border-radius:12px;}
+    .add-card{min-height:182px;margin-bottom:8px;border-radius:12px;}
+    .add-title{font-size:16px;}
+    .add-hint{font-size:14px;line-height:1.5;}
+    .photo-overlay{padding:14px 12px;gap:4px;}
+    .overlay-title{font-size:14px;line-height:1.45;}
+    .overlay-hint{font-size:11px;}
+
+    .carousel-viewport{margin:0 -14px;padding:0;}
+    .carousel-track{
+      width:100vw;
+      max-width:100vw;
+      margin:0;
+      padding:0 10vw 12px;
+      gap:8px;
+      scroll-snap-type:none;
+      scroll-behavior:auto;
+      touch-action:pan-y;
+      overscroll-behavior-x:contain;
+      scrollbar-width:none;
+      -ms-overflow-style:none;
+      -webkit-overflow-scrolling:touch;
+      user-select:none;
+      -webkit-user-select:none;
+    }
+    .carousel-track.is-dragging{scroll-snap-type:none;scroll-behavior:auto;cursor:grabbing;}
+    .carousel-track .photo-card,
+    .carousel-add{
+      flex:0 0 80vw;
+      width:80vw;
+      max-width:none;
+      margin:0;
+      border-radius:16px;
+    }
+    .carousel-track .photo-card{box-shadow:0 18px 40px -26px rgba(37,12,72,.6);}
+    .carousel-track .photo-card img{width:100%;height:auto;border-radius:16px;}
+    .carousel-track .photo-card .photo-overlay{
+      border-radius:16px;
+      padding:16px 14px calc(16px + env(safe-area-inset-bottom));
+    }
+    .carousel-add{
+      min-height:min(62vh,320px);
+      border-radius:16px;
+    }
+    .carousel-progress{margin:8px 0 0;}
+    .carousel-track::-webkit-scrollbar{display:none;width:0;height:0;}
+
+    .lb-figure{max-height:100dvh;padding:0 8px;gap:10px;}
+    .lb-image{max-height:72dvh;border-radius:12px;}
+    .lb-title{max-width:60vw;font-size:14px;}
+    .lb-counter{font-size:11px;}
+    .lb-close{top:max(12px,env(safe-area-inset-top));right:12px;width:48px;height:48px;}
+    .lb-nav{width:44px;height:44px;}
+    .lb-prev{left:8px;}
+    .lb-next{right:8px;}
+
+    .delete-layer{padding:16px;}
+    .delete-card{width:100%;max-width:430px;padding:26px 20px calc(20px + env(safe-area-inset-bottom));}
+    .delete-btn{min-height:48px;font-size:14px;}
+
+    .footer-sub{max-width:330px;margin:0 auto;line-height:1.7;}
+  }
+
+  @media (max-width:420px){
+    .view-actions{flex-wrap:wrap;}
+    .btn-soft{flex:1 1 auto;}
+  }
+
+  /* ==================================================================
+     正泰 CP 分区（BEM）
+     所有选择器都带 cp- 前缀或 .is-cp-view 作用域，不污染单人区。
+  ================================================================== */
+  .category-pill--cp{
+    border-color:rgba(183,121,31,.26);
+    background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,247,228,.58));
+  }
+  .category-pill--cp .pill-label{color:#7a4a12;}
+
+  .cp-note{
+    position:relative;
+    display:grid;
+    gap:12px;
+    margin:0 0 18px;
+    padding:16px 18px;
+    overflow:hidden;
+    border:1px solid rgba(183,121,31,.22);
+    border-radius:18px;
+    background:
+      linear-gradient(135deg,rgba(255,255,255,.82),rgba(248,240,255,.72) 52%,rgba(255,248,229,.7));
+    box-shadow:0 18px 44px -32px rgba(91,33,182,.55);
+  }
+  .cp-note[hidden]{display:none!important;}
+  .cp-note::before{
+    content:"";
+    position:absolute;
+    top:-70px;right:-40px;
+    width:180px;height:180px;
+    border-radius:50%;
+    background:radial-gradient(circle,rgba(241,211,138,.3),transparent 68%);
+    pointer-events:none;
+  }
+  .cp-note__head{
+    position:relative;
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .cp-note__mark{
+    display:grid;
+    place-items:center;
+    flex:none;
+    width:46px;height:46px;
+    border-radius:50%;
+    color:#fff8e7;
+    background:linear-gradient(135deg,#5b21b6 0%,#8b5cf6 52%,#b7791f 100%);
+    box-shadow:0 10px 24px -12px rgba(91,33,182,.8),inset 0 1px 0 rgba(255,255,255,.3);
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:.12em;
+  }
+  .cp-note__copy{min-width:0;}
+  .cp-note__eyebrow{
+    margin:0 0 3px;
+    color:#9a6a1c;
+    font-size:8.5px;
+    font-weight:700;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+  }
+  .cp-note__title{
+    margin:0;
+    color:var(--violet-950);
+    font-family:var(--serif);
+    font-size:18px;
+    font-weight:500;
+    letter-spacing:.035em;
+  }
+  .cp-note__field{
+    position:relative;
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr) auto;
+    align-items:center;
+    gap:10px;
+    padding:9px 12px;
+    border:1px solid rgba(109,40,217,.16);
+    border-radius:12px;
+    background:rgba(255,255,255,.72);
+  }
+  .cp-note__label{
+    color:#8a6b9c;
+    font-size:9.5px;
+    font-weight:700;
+    letter-spacing:.08em;
+    white-space:nowrap;
+  }
+  .cp-note__input{
+    width:100%;
+    min-width:0;
+    padding:4px 0;
+    border:0;
+    outline:0;
+    background:transparent;
+    color:var(--ink);
+    font:inherit;
+    font-size:13px;
+    letter-spacing:.02em;
+  }
+  .cp-note__input::placeholder{color:#b3a4c2;}
+  .cp-note__count{
+    color:#a08eae;
+    font-size:9px;
+    font-weight:600;
+    letter-spacing:.06em;
+    white-space:nowrap;
+  }
+  .cp-note__hint{
+    margin:0;
+    color:#9785a8;
+    font-size:10.5px;
+    line-height:1.6;
+  }
+
+  body.is-cp-view .view-eyebrow{color:#9a6a1c;}
+  body.is-cp-view .view-title{
+    background:linear-gradient(106deg,#2e1065 0%,#6d28d9 48%,#a56b18 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  body.is-cp-view .view-subtitle{color:#7f668d;}
+
+  .member-panel.is-cp::before{
+    content:"";
+    display:block;
+    height:1px;
+    margin:0 0 16px;
+    background:linear-gradient(90deg,transparent,rgba(183,121,31,.45),rgba(139,92,246,.38),transparent);
+  }
+  .member-panel.is-cp .photo-card::after{
+    box-shadow:inset 0 0 0 1px rgba(241,211,138,.34),inset 0 0 30px rgba(139,92,246,.16);
+  }
+  .member-panel.is-cp .photo-card{
+    box-shadow:0 2px 4px rgba(57,23,105,.08),0 20px 46px -24px rgba(183,121,31,.26),0 18px 40px -24px rgba(57,23,105,.45);
+  }
+  .member-panel.is-cp .photo-overlay{
+    background:linear-gradient(to top,rgba(24,10,38,.94) 0%,rgba(44,17,58,.58) 48%,rgba(44,17,58,.04) 78%,transparent 100%);
+  }
+  .member-panel.is-cp .cp-add-card{
+    border-color:rgba(183,121,31,.36);
+    background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,247,228,.56));
+  }
+  .member-panel.is-cp .cp-add-card .add-icon{
+    background:linear-gradient(135deg,#5b21b6,#8b5cf6 48%,#b7791f);
+  }
+
+  .cp-card__badge{
+    position:absolute;
+    top:10px;left:10px;
+    z-index:4;
+    padding:4px 8px;
+    border:1px solid rgba(241,211,138,.45);
+    border-radius:999px;
+    background:rgba(18,8,30,.52);
+    color:#f4d995;
+    font-size:8.5px;
+    font-weight:700;
+    letter-spacing:.16em;
+    line-height:1;
+    -webkit-backdrop-filter:blur(8px);
+    backdrop-filter:blur(8px);
+    pointer-events:none;
+  }
+  .cp-card__note{
+    display:-webkit-box;
+    overflow:hidden;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:2;
+    color:#f1d38a;
+    font-size:10.5px;
+    line-height:1.5;
+    letter-spacing:.02em;
+    text-shadow:0 1px 8px rgba(0,0,0,.5);
+  }
+
+  .lb-caption{flex-wrap:wrap;}
+  .lb-note{
+    order:3;
+    flex:0 0 100%;
+    color:#e9cf8f;
+    font-size:12px;
+    line-height:1.65;
+    text-align:center;
+    letter-spacing:.03em;
+  }
+  .lb-note[hidden]{display:none;}
+
+  @media (max-width:760px){
+    .cp-note{
+      padding:13px 13px 12px;
+      border-radius:15px;
+      gap:10px;
+    }
+    .cp-note__mark{width:42px;height:42px;font-size:8.5px;}
+    .cp-note__title{font-size:17px;line-height:1.3;}
+    .cp-note__field{
+      grid-template-columns:1fr auto;
+      gap:4px 8px;
+      padding:8px 10px;
+    }
+    .cp-note__label{grid-column:1 / -1;font-size:9px;}
+    .cp-note__input{font-size:16px;padding:2px 0;}
+    .cp-note__count{font-size:9px;}
+    .cp-note__hint{font-size:10px;line-height:1.55;}
+    .cp-card__badge{top:8px;left:8px;font-size:8px;padding:4px 7px;}
+    .cp-card__note{font-size:10px;line-height:1.45;}
+    .lb-note{font-size:12.5px;line-height:1.6;padding:0 8px;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .cp-note,.cp-card,.cp-card__badge{animation:none!important;transition:none!important;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-top">
+    <span class="brand"><span class="brand-dot"></span>BTS × ARMY</span>
+    <span class="since">SINCE 2013</span>
+  </div>
+
+  <nav class="category-nav" id="categoryNav" aria-label="相册分类">
+    <button class="category-pill is-active" type="button" data-category="all" aria-current="page">
+      <span class="pill-label">全员区</span>
+      <span class="pill-en">All Members</span>
+    </button>
+    <button class="category-pill category-pill--cp" type="button" data-category="jungkook_taehyung">
+      <span class="pill-label">正泰</span>
+      <span class="pill-en">Jungkook × V</span>
+    </button>
+    <button class="category-pill" type="button" data-category="rm">
+      <span class="pill-label">RM</span>
+      <span class="pill-en">Kim Namjoon</span>
+    </button>
+    <button class="category-pill" type="button" data-category="jin">
+      <span class="pill-label">Jin</span>
+      <span class="pill-en">Kim Seokjin</span>
+    </button>
+    <button class="category-pill" type="button" data-category="suga">
+      <span class="pill-label">SUGA</span>
+      <span class="pill-en">Min Yoongi</span>
+    </button>
+    <button class="category-pill" type="button" data-category="j-hope">
+      <span class="pill-label">J-Hope</span>
+      <span class="pill-en">Jung Hoseok</span>
+    </button>
+    <button class="category-pill" type="button" data-category="jimin">
+      <span class="pill-label">Jimin</span>
+      <span class="pill-en">Park Jimin</span>
+    </button>
+    <button class="category-pill" type="button" data-category="v">
+      <span class="pill-label">V</span>
+      <span class="pill-en">Kim Taehyung</span>
+    </button>
+    <button class="category-pill" type="button" data-category="jungkook">
+      <span class="pill-label">Jungkook</span>
+      <span class="pill-en">Jeon Jungkook</span>
+    </button>
+  </nav>
+
+  <div class="hero">
+    <p class="eyebrow">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      FOR ARMY ONLY · BORAHAE
+    </p>
+
+    <h1>OUR BTS MEMORY</h1>
+
+    <div class="hero-divider" aria-hidden="true">
+      <span></span>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <span></span>
+    </div>
+
+    <p class="subtitle">把每一次心动，都收进紫色的星海里。</p>
+
+    <div class="hero-actions">
+      <button class="btn-primary" id="uploadBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        添加回忆
+      </button>
+      <span class="local-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        IndexedDB 本地存储 · 刷新不丢失
+      </span>
+    </div>
+  </div>
+</header>
+
+<main class="gallery-wrap">
+  <div class="view-head">
+    <div class="view-heading">
+      <p class="view-eyebrow" id="viewEyebrow">ALL MEMBERS · OT7</p>
+      <h2 class="view-title" id="viewTitle">全员区</h2>
+      <p class="view-subtitle" id="viewSubtitle">七个人的光，汇成同一片紫海。</p>
+    </div>
+    <div class="view-actions">
+      <span class="count-pill"><b id="photoCount">00</b> MEMORIES</span>
+      <button class="btn-soft" id="viewUploadBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        添加
+      </button>
+    </div>
+  </div>
+
+  <section class="view-panel" id="allView" aria-label="全员区相册">
+    <div class="gallery" id="allGallery"></div>
+  </section>
+
+  <section class="view-panel member-panel" id="memberView" aria-label="成员专属相册" hidden>
+
+    <!-- 正泰 CP 专属备注条：只在 data-category="jungkook_taehyung" 时显示 -->
+    <div class="cp-note" id="cpNoteBar" hidden>
+      <div class="cp-note__head">
+        <span class="cp-note__mark" aria-hidden="true">JK × V</span>
+        <div class="cp-note__copy">
+          <p class="cp-note__eyebrow">DUO MEMORY · 正泰</p>
+          <h3 class="cp-note__title">给双人瞬间写一句注脚</h3>
+        </div>
+      </div>
+      <label class="cp-note__field" for="cpNoteInput">
+        <span class="cp-note__label">出处 / 心情</span>
+        <input class="cp-note__input" id="cpNoteInput" type="text" maxlength="80"
+               placeholder="例：2024 首尔安可 · 他们看向彼此的瞬间" autocomplete="off">
+        <span class="cp-note__count" id="cpNoteCount">0 / 80</span>
+      </label>
+      <p class="cp-note__hint">这条备注会跟随接下来上传的照片，一起保存进本地 IndexedDB。</p>
+    </div>
+
+    <div class="carousel-head">
+      <p class="carousel-hint" id="carouselHint">左右滑动 · 浏览专属回忆</p>
+      <div class="carousel-controls" aria-label="轮播控制">
+        <button class="carousel-btn" id="carouselPrev" type="button" aria-label="向前浏览">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button class="carousel-btn" id="carouselNext" type="button" aria-label="向后浏览">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="carousel-viewport">
+      <div class="carousel-track" id="memberTrack" tabindex="0" aria-label="成员专属照片横向轮播"></div>
+    </div>
+    <div class="carousel-progress" aria-hidden="true"><span id="carouselProgress"></span></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="footer-main">
+    MADE WITH
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    FOR ARMY
+  </p>
+  <p class="footer-sub">上传的照片仅保存在本机浏览器中，刷新后依然存在；轻点图片看大图，触屏长按可查看更多操作，不会上传到任何服务器</p>
+</footer>
+
+<input type="file" id="fileInput" accept="image/*" multiple hidden>
+
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+  <div class="lightbox-backdrop" data-close></div>
+
+  <button class="lb-close" id="lbClose" type="button" aria-label="关闭预览">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+
+  <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="上一张照片">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+
+  <figure class="lb-figure">
+    <img class="lb-image" id="lbImage" alt="">
+    <figcaption class="lb-caption">
+      <span class="lb-title" id="lbTitle"></span>
+      <span class="lb-note" id="lbNote" hidden></span>
+      <span class="lb-counter" id="lbCounter"></span>
+    </figcaption>
+  </figure>
+
+  <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="下一张照片">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+</div>
+
+<div class="delete-layer" id="deleteDialog" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="deleteTitle" aria-describedby="deleteText">
+  <div class="delete-backdrop" data-delete-close></div>
+  <div class="delete-card">
+    <span class="delete-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+    </span>
+    <p class="delete-eyebrow">REMOVE MEMORY</p>
+    <h2 class="delete-title" id="deleteTitle">删除这张回忆？</h2>
+    <p class="delete-text" id="deleteText">删除后将无法恢复。</p>
+    <div class="delete-actions">
+      <button class="delete-btn delete-btn-ghost" id="deleteCancel" type="button">取消</button>
+      <button class="delete-btn delete-btn-danger" id="deleteConfirm" type="button">删除回忆</button>
+    </div>
+  </div>
+</div>
+
+<div class="action-sheet-layer" id="actionSheet" aria-hidden="true">
+  <div class="action-sheet-backdrop" data-sheet-close></div>
+  <div class="action-sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <span class="sheet-grabber" aria-hidden="true"></span>
+    <p class="sheet-eyebrow">MEMORY · ACTION</p>
+    <h2 class="sheet-title" id="sheetTitle">这张回忆</h2>
+    <div class="sheet-actions">
+      <button class="sheet-action" id="sheetView" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg>
+        查看大图
+      </button>
+      <button class="sheet-action sheet-action-danger" id="sheetDelete" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+        删除回忆
+      </button>
+    </div>
+    <button class="sheet-cancel" id="sheetCancel" type="button">取消</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     Categories
+  ------------------------------------------------------------------ */
+  const CP_CATEGORY_ID = 'jungkook_taehyung';
+
+  const CATEGORIES = [
+    {
+      id:'all', label:'全员区', eyebrow:'ALL MEMBERS · OT7',
+      subtitle:'七个人的光，汇成同一片紫海。'
+    },
+    {
+      id:CP_CATEGORY_ID, label:'正泰', eyebrow:'JUNGKOOK × TAEHYUNG · CP',
+      subtitle:'紫海与金色月光交汇，双子星有了名字。'
+    },
+    {
+      id:'rm', label:'RM', eyebrow:'MEMBER 01 · RM',
+      subtitle:'南俊的紫色星海，安静而辽阔。'
+    },
+    {
+      id:'jin', label:'Jin', eyebrow:'MEMBER 02 · JIN',
+      subtitle:'硕珍的春日来信，温柔地抵达。'
+    },
+    {
+      id:'suga', label:'SUGA', eyebrow:'MEMBER 03 · SUGA',
+      subtitle:'玧其的月下低语，藏着滚烫的旋律。'
+    },
+    {
+      id:'j-hope', label:'J-Hope', eyebrow:'MEMBER 04 · J-HOPE',
+      subtitle:'号锡的永动机，把阳光也染成紫色。'
+    },
+    {
+      id:'jimin', label:'Jimin', eyebrow:'MEMBER 05 · JIMIN',
+      subtitle:'智旻的月光独舞，落在每一帧心动里。'
+    },
+    {
+      id:'v', label:'V', eyebrow:'MEMBER 06 · V',
+      subtitle:'泰亨的舞台直拍，一眼就是永恒。'
+    },
+    {
+      id:'jungkook', label:'Jungkook', eyebrow:'MEMBER 07 · JUNGKOOK',
+      subtitle:'柾国的 Euphoria，是紫色星海里最亮的回声。'
+    }
+  ];
+
+  const CATEGORY_MAP = new Map(CATEGORIES.map(category => [category.id, category]));
+
+  const PALETTES = {
+    all:      { bg1:'#070318', bg2:'#281048', glow:'#BFA0FF', accent:'#F3D9FF' },
+    [CP_CATEGORY_ID]: { bg1:'#0B0618', bg2:'#2A1733', glow:'#C9A7FF', accent:'#F1D38A' },
+    rm:       { bg1:'#080418', bg2:'#251048', glow:'#B49CFF', accent:'#EFE3FF' },
+    jin:      { bg1:'#120624', bg2:'#34124F', glow:'#D8A8FF', accent:'#FFD9F2' },
+    suga:     { bg1:'#07061A', bg2:'#21123F', glow:'#9D8CFF', accent:'#D8CCFF' },
+    'j-hope': { bg1:'#100520', bg2:'#3A1358', glow:'#C084FF', accent:'#FFC9F2' },
+    jimin:    { bg1:'#0A0620', bg2:'#2B114E', glow:'#B9A2FF', accent:'#E8D8FF' },
+    v:        { bg1:'#080418', bg2:'#2E1052', glow:'#A78BFA', accent:'#F2C9FF' },
+    jungkook: { bg1:'#12061F', bg2:'#3D155C', glow:'#D3B0FF', accent:'#FFD6FF' }
+  };
+
+  const demo = (title, variant, height, seed, note = '') => ({ title, variant, height, seed, note });
+
+  const DEMO_SETS = {
+    all: [
+      demo('BTS — 紫海约定', 'group', 820, 201),
+      demo('BTS — 月光舞台', 'duo', 560, 202),
+      demo('ARMY — 灯海回声', 'group', 700, 203),
+      demo('BTS — 春日紫雾', 'solo', 460, 204),
+      demo('BTS — 七颗星', 'group', 880, 205),
+      demo('BTS — 永恒瞬间', 'duo', 600, 206),
+      demo('BTS — 首尔之夜', 'group', 500, 207),
+      demo('BTS — 2026', 'group', 760, 208)
+    ],
+    [CP_CATEGORY_ID]: [
+      demo('正泰 — 双子星轨', 'duo', 760, 281, '紫海与金色月光交汇的那一秒'),
+      demo('正泰 — 同频', 'duo', 540, 282, '2024 首尔安可 · 他们看向彼此'),
+      demo('正泰 — 月光的背面', 'duo', 860, 283, '练习室镜子里的两个影子'),
+      demo('正泰 — 紫金夜', 'duo', 640, 284, '后台走廊 · 只属于他们的十秒')
+    ],
+    rm: [
+      demo('RM — 紫色星海', 'solo', 800, 211),
+      demo('RM — 月下独白', 'duo', 520, 212),
+      demo('RM — 南俊的夜', 'solo', 660, 213)
+    ],
+    jin: [
+      demo('Jin — 春日来信', 'duo', 480, 221),
+      demo('Jin — 月光侧影', 'solo', 760, 222),
+      demo('Jin — 紫雾抵达', 'solo', 620, 223)
+    ],
+    suga: [
+      demo('SUGA — 月下低语', 'solo', 860, 231),
+      demo('SUGA — 静默星轨', 'duo', 500, 232),
+      demo('SUGA — 夜航', 'solo', 700, 233)
+    ],
+    'j-hope': [
+      demo('J-Hope — 永动机', 'solo', 620, 241),
+      demo('J-Hope — 日光紫雾', 'duo', 820, 242),
+      demo('J-Hope — 舞台心跳', 'solo', 480, 243)
+    ],
+    jimin: [
+      demo('Jimin — 月光独舞', 'solo', 900, 251),
+      demo('Jimin — 紫雾回眸', 'duo', 560, 252),
+      demo('Jimin — 星尘', 'solo', 680, 253)
+    ],
+    v: [
+      demo('V — 舞台直拍', 'duo', 540, 261),
+      demo('V — 紫夜', 'solo', 820, 262),
+      demo('V — 月光来信', 'solo', 640, 263)
+    ],
+    jungkook: [
+      demo('Jungkook — Euphoria', 'solo', 780, 271),
+      demo('Jungkook — 金色紫海', 'duo', 500, 272),
+      demo('Jungkook — 夜航', 'solo', 900, 273)
+    ]
+  };
+
+  /* ------------------------------------------------------------------
+     DOM
+  ------------------------------------------------------------------ */
+  const allView = document.getElementById('allView');
+  const memberView = document.getElementById('memberView');
+  const allGallery = document.getElementById('allGallery');
+  const memberTrack = document.getElementById('memberTrack');
+  const categoryNav = document.getElementById('categoryNav');
+  const navButtons = Array.from(document.querySelectorAll('.category-pill'));
+
+  const cpNoteBar = document.getElementById('cpNoteBar');
+  const cpNoteInput = document.getElementById('cpNoteInput');
+  const cpNoteCount = document.getElementById('cpNoteCount');
+
+  const uploadBtn = document.getElementById('uploadBtn');
+  const viewUploadBtn = document.getElementById('viewUploadBtn');
+  const fileInput = document.getElementById('fileInput');
+
+  const viewEyebrow = document.getElementById('viewEyebrow');
+  const viewTitle = document.getElementById('viewTitle');
+  const viewSubtitle = document.getElementById('viewSubtitle');
+  const photoCountEl = document.getElementById('photoCount');
+
+  const carouselHint = document.getElementById('carouselHint');
+  const carouselPrev = document.getElementById('carouselPrev');
+  const carouselNext = document.getElementById('carouselNext');
+  const carouselProgress = document.getElementById('carouselProgress');
+
+  const toastEl = document.getElementById('toast');
+
+  const lightbox = document.getElementById('lightbox');
+  const lbFigure = lightbox.querySelector('.lb-figure');
+  const lbImage = document.getElementById('lbImage');
+  const lbTitle = document.getElementById('lbTitle');
+  const lbNote = document.getElementById('lbNote');
+  const lbCounter = document.getElementById('lbCounter');
+  const lbClose = document.getElementById('lbClose');
+  const lbPrev = document.getElementById('lbPrev');
+  const lbNext = document.getElementById('lbNext');
+
+  const deleteDialog = document.getElementById('deleteDialog');
+  const deleteText = document.getElementById('deleteText');
+  const deleteCancel = document.getElementById('deleteCancel');
+  const deleteConfirm = document.getElementById('deleteConfirm');
+
+  const actionSheet = document.getElementById('actionSheet');
+  const sheetTitle = document.getElementById('sheetTitle');
+  const sheetView = document.getElementById('sheetView');
+  const sheetDelete = document.getElementById('sheetDelete');
+  const sheetCancel = document.getElementById('sheetCancel');
+
+  const state = {
+    category:'all',
+    pendingCategory:'all',
+    pendingNote:'',
+    loadToken:0,
+    loadPromise:null,
+    isReading:false
+  };
+
+  const demoCache = new Map();
+
+  let currentIndex = -1;
+  let lastFocused = null;
+  let toastTimer = null;
+  let carouselFrame = 0;
+  let pendingDeleteCard = null;
+  let deleteLastFocused = null;
+  let isDeleting = false;
+
+  let sheetCard = null;
+  let sheetLastFocused = null;
+  let carouselTouch = null;
+  let carouselMomentumFrame = 0;
+  let suppressTrackClickUntil = 0;
+  let longPressTimer = 0;
+  let longPressCard = null;
+
+  let lbScale = 1;
+  let lbTx = 0;
+  let lbTy = 0;
+  let lbGesture = null;
+  let lbSuppressClickUntil = 0;
+
+  const ART_WIDTH = 600;
+
+    function mulberry32(seed){
+    let a = seed >>> 0;
+    return function(){
+      a = (a + 0x6D2B79F5) | 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function svgDataUri(svg){
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
+  function makeArtwork(item){
+    const w = ART_WIDTH;
+    const h = item.height;
+    const p = item.palette;
+    const rand = mulberry32(item.seed);
+    const cx = w * 0.5;
+    const cy = h * (item.variant === 'group' ? 0.46 : 0.49);
+    const unit = Math.min(w, h);
+
+    const pointStar = (x, y, s, opacity) => {
+      const k = s * 0.16;
+      return `<path d="M ${x.toFixed(1)} ${(y - s).toFixed(1)}
+        Q ${(x + k).toFixed(1)} ${(y - k).toFixed(1)} ${(x + s).toFixed(1)} ${y.toFixed(1)}
+        Q ${(x + k).toFixed(1)} ${(y + k).toFixed(1)} ${x.toFixed(1)} ${(y + s).toFixed(1)}
+        Q ${(x - k).toFixed(1)} ${(y + k).toFixed(1)} ${(x - s).toFixed(1)} ${y.toFixed(1)}
+        Q ${(x - k).toFixed(1)} ${(y - k).toFixed(1)} ${x.toFixed(1)} ${(y - s).toFixed(1)} Z"
+        fill="${p.accent}" opacity="${opacity.toFixed(2)}"/>`;
+    };
+
+    let stars = '';
+    const starCount = Math.round(64 + h * 0.05);
+    for(let i = 0; i < starCount; i++){
+      const x = rand() * w;
+      const y = rand() * h;
+      const r = 0.45 + rand() * 1.5;
+      const opacity = 0.14 + rand() * 0.72;
+      const color = rand() > 0.74 ? p.accent : '#FFFFFF';
+      stars += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="${color}" opacity="${opacity.toFixed(2)}"/>`;
+    }
+
+    let sparkles = '';
+    for(let i = 0; i < 9; i++){
+      const x = w * (0.07 + rand() * 0.86);
+      const y = h * (0.07 + rand() * 0.66);
+      const s = 3 + rand() * 6;
+      sparkles += pointStar(x, y, s, 0.38 + rand() * 0.5);
+    }
+
+    let bokeh = '';
+    for(let i = 0; i < 21; i++){
+      const x = rand() * w;
+      const y = rand() * h * 0.86;
+      const r = 6 + rand() * 34;
+      const color = rand() > 0.42 ? p.glow : p.accent;
+      bokeh += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${color}" opacity="${(0.035 + rand() * 0.11).toFixed(2)}" filter="url(#softBlur)"/>`;
+    }
+    for(let i = 0; i < 7; i++){
+      const x = rand() * w;
+      const y = rand() * h * 0.74;
+      const r = 5 + rand() * 18;
+      bokeh += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="none" stroke="${p.accent}" stroke-width="0.8" opacity="${(0.05 + rand() * 0.09).toFixed(2)}" filter="url(#softBlur)"/>`;
+    }
+
+    const ribbons = `
+      <g filter="url(#bigBlur)" opacity="0.72">
+        <path d="M ${(-w * 0.22).toFixed(1)} ${(h * 0.24).toFixed(1)}
+                 C ${(w * 0.12).toFixed(1)} ${(h * 0.02).toFixed(1)} ${(w * 0.32).toFixed(1)} ${(h * 0.42).toFixed(1)} ${(w * 0.54).toFixed(1)} ${(h * 0.18).toFixed(1)}
+                 S ${(w * 0.88).toFixed(1)} ${(h * -0.02).toFixed(1)} ${(w * 1.22).toFixed(1)} ${(h * 0.30).toFixed(1)}"
+              fill="none" stroke="url(#ribbonA)" stroke-width="${(w * 0.15).toFixed(1)}" stroke-linecap="round"/>
+        <path d="M ${(-w * 0.14).toFixed(1)} ${(h * 0.64).toFixed(1)}
+                 C ${(w * 0.18).toFixed(1)} ${(h * 0.48).toFixed(1)} ${(w * 0.38).toFixed(1)} ${(h * 0.80).toFixed(1)} ${(w * 0.60).toFixed(1)} ${(h * 0.58).toFixed(1)}
+                 S ${(w * 0.92).toFixed(1)} ${(h * 0.38).toFixed(1)} ${(w * 1.16).toFixed(1)} ${(h * 0.54).toFixed(1)}"
+              fill="none" stroke="url(#ribbonB)" stroke-width="${(w * 0.11).toFixed(1)}" stroke-linecap="round"/>
+      </g>
+      <g filter="url(#softBlur)" opacity="0.48">
+        <path d="M ${(-w * 0.10).toFixed(1)} ${(h * 0.24).toFixed(1)}
+                 C ${(w * 0.16).toFixed(1)} ${(h * 0.08).toFixed(1)} ${(w * 0.34).toFixed(1)} ${(h * 0.38).toFixed(1)} ${(w * 0.56).toFixed(1)} ${(h * 0.20).toFixed(1)}
+                 S ${(w * 0.90).toFixed(1)} ${(h * 0.02).toFixed(1)} ${(w * 1.14).toFixed(1)} ${(h * 0.30).toFixed(1)}"
+              fill="none" stroke="${p.accent}" stroke-width="${(w * 0.008).toFixed(1)}" stroke-linecap="round"/>
+      </g>`;
+
+    const haze = `
+      <ellipse cx="${(w * 0.18).toFixed(1)}" cy="${(h * 0.20).toFixed(1)}" rx="${(w * 0.62).toFixed(1)}" ry="${(h * 0.36).toFixed(1)}" fill="url(#halo)" opacity="0.55" filter="url(#bigBlur)"/>
+      <ellipse cx="${(w * 0.86).toFixed(1)}" cy="${(h * 0.64).toFixed(1)}" rx="${(w * 0.44).toFixed(1)}" ry="${(h * 0.30).toFixed(1)}" fill="${p.accent}" opacity="0.07" filter="url(#bigBlur)"/>`;
+
+    const beams = [
+      { a:w * 0.02, b:w * 0.18, c:w * 0.34, d:w * 0.52, o:0.14 },
+      { a:w * 0.62, b:w * 0.74, c:w * 0.52, d:w * 0.70, o:0.10 }
+    ].map(b => `<polygon points="${b.a.toFixed(1)},0 ${b.b.toFixed(1)},0 ${b.d.toFixed(1)},${(h * 0.72).toFixed(1)} ${b.c.toFixed(1)},${(h * 0.72).toFixed(1)}" fill="url(#beam)" opacity="${b.o}" filter="url(#softBlur)"/>`).join('');
+
+    let focal = '';
+    if(item.variant === 'group'){
+      const nodes = [
+        { x:0.15, y:0.57, r:0.027 },
+        { x:0.26, y:0.43, r:0.035 },
+        { x:0.38, y:0.52, r:0.027 },
+        { x:0.50, y:0.37, r:0.046 },
+        { x:0.62, y:0.50, r:0.029 },
+        { x:0.73, y:0.43, r:0.034 },
+        { x:0.84, y:0.57, r:0.026 }
+      ].map(n => ({ x: w * n.x, y: h * n.y, r: w * n.r }));
+
+      const lines = nodes.slice(0, -1).map((n, i) => {
+        const m = nodes[i + 1];
+        return `<line x1="${n.x.toFixed(1)}" y1="${n.y.toFixed(1)}" x2="${m.x.toFixed(1)}" y2="${m.y.toFixed(1)}" stroke="url(#ring)" stroke-width="0.8" opacity="0.28"/>`;
+      }).join('');
+
+      const orbs = nodes.map((n, i) => {
+        const isCore = i === 3;
+        return `<g>
+          <circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${(n.r * 4.4).toFixed(1)}" fill="${p.glow}" opacity="${isCore ? '0.15' : '0.08'}" filter="url(#bigBlur)"/>
+          <circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${n.r.toFixed(1)}" fill="url(#orb)"/>
+          <circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${(n.r * 1.12).toFixed(1)}" fill="none" stroke="${p.accent}" stroke-width="0.8" opacity="${isCore ? '0.82' : '0.46'}"/>
+          ${isCore ? `<circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${(n.r * 2.15).toFixed(1)}" fill="none" stroke="url(#ring)" stroke-width="0.9" opacity="0.44"/>` : ''}
+        </g>`;
+      }).join('');
+
+      focal = `
+        <ellipse cx="${cx.toFixed(1)}" cy="${(h * 0.47).toFixed(1)}" rx="${(w * 0.42).toFixed(1)}" ry="${(h * 0.30).toFixed(1)}" fill="none" stroke="url(#ring)" stroke-width="0.8" opacity="0.12" transform="rotate(-8 ${cx.toFixed(1)} ${(h * 0.47).toFixed(1)})"/>
+        ${lines}
+        ${orbs}
+        ${pointStar(nodes[3].x, nodes[3].y, 15, 0.8)}`;
+    }else if(item.variant === 'duo'){
+      const R = unit * (0.145 + rand() * 0.03);
+      const ax = cx - w * (0.095 + rand() * 0.035);
+      const ay = cy + h * (0.005 + rand() * 0.035);
+      const bx = cx + w * (0.105 + rand() * 0.035);
+      const by = cy - h * (0.012 + rand() * 0.032);
+      const tiltA = -28 + rand() * 34;
+      const tiltB = 16 + rand() * 30;
+
+      focal = `
+        <ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${(w * 0.36).toFixed(1)}" ry="${(h * 0.16).toFixed(1)}" fill="none" stroke="url(#ring)" stroke-width="0.8" opacity="0.22" transform="rotate(${(tiltA + 8).toFixed(1)} ${cx.toFixed(1)} ${cy.toFixed(1)})"/>
+        <circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="${(R * 1.75).toFixed(1)}" fill="${p.glow}" opacity="0.10" filter="url(#bigBlur)"/>
+        <circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="${R.toFixed(1)}" fill="url(#orb)"/>
+        <circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="${(R * 1.08).toFixed(1)}" fill="none" stroke="url(#ring)" stroke-width="1" opacity="0.72"/>
+        <ellipse cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" rx="${(R * 1.68).toFixed(1)}" ry="${(R * 0.42).toFixed(1)}" fill="none" stroke="${p.accent}" stroke-width="0.8" opacity="0.34" transform="rotate(${tiltA.toFixed(1)} ${ax.toFixed(1)} ${ay.toFixed(1)})"/>
+        <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${(R * 1.55).toFixed(1)}" fill="${p.accent}" opacity="0.07" filter="url(#bigBlur)"/>
+        <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${(R * 0.74).toFixed(1)}" fill="url(#orb)"/>
+        <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${(R * 0.82).toFixed(1)}" fill="none" stroke="${p.accent}" stroke-width="0.8" opacity="0.55"/>
+        <ellipse cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" rx="${(R * 1.30).toFixed(1)}" ry="${(R * 0.33).toFixed(1)}" fill="none" stroke="${p.glow}" stroke-width="0.7" opacity="0.24" transform="rotate(${tiltB.toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)})"/>
+        <path d="M ${(ax + R).toFixed(1)} ${ay.toFixed(1)} Q ${cx.toFixed(1)} ${(cy - h * 0.13).toFixed(1)} ${(bx - R * 0.74).toFixed(1)} ${by.toFixed(1)}" fill="none" stroke="${p.accent}" stroke-width="0.8" stroke-dasharray="2 7" opacity="0.52"/>
+        ${pointStar(cx, cy - h * 0.055, 8, 0.72)}`;
+    }else{
+      const R = unit * (0.19 + rand() * 0.035);
+      const ox = cx + (rand() - 0.5) * w * 0.10;
+      const oy = cy + (rand() - 0.5) * h * 0.06;
+      const tiltA = -34 + rand() * 46;
+      const tiltB = 14 + rand() * 38;
+
+      focal = `
+        <circle cx="${ox.toFixed(1)}" cy="${oy.toFixed(1)}" r="${(R * 1.9).toFixed(1)}" fill="${p.glow}" opacity="0.10" filter="url(#bigBlur)"/>
+        <circle cx="${ox.toFixed(1)}" cy="${oy.toFixed(1)}" r="${R.toFixed(1)}" fill="url(#orb)"/>
+        <circle cx="${ox.toFixed(1)}" cy="${oy.toFixed(1)}" r="${(R * 1.085).toFixed(1)}" fill="none" stroke="url(#ring)" stroke-width="1.1" opacity="0.78"/>
+        <ellipse cx="${ox.toFixed(1)}" cy="${oy.toFixed(1)}" rx="${(R * 1.62).toFixed(1)}" ry="${(R * 0.42).toFixed(1)}" fill="none" stroke="${p.accent}" stroke-width="0.9" opacity="0.38" transform="rotate(${tiltA.toFixed(1)} ${ox.toFixed(1)} ${oy.toFixed(1)})"/>
+        <ellipse cx="${ox.toFixed(1)}" cy="${oy.toFixed(1)}" rx="${(R * 1.86).toFixed(1)}" ry="${(R * 0.58).toFixed(1)}" fill="none" stroke="${p.glow}" stroke-width="0.7" opacity="0.16" transform="rotate(${tiltB.toFixed(1)} ${ox.toFixed(1)} ${oy.toFixed(1)})"/>
+        <path d="M ${(ox - R * 0.38).toFixed(1)} ${(oy - R * 0.58).toFixed(1)} A ${(R * 0.96).toFixed(1)} ${(R * 0.96).toFixed(1)} 0 0 1 ${(ox + R * 0.50).toFixed(1)} ${(oy - R * 0.22).toFixed(1)}" fill="none" stroke="#FFFFFF" stroke-width="${(R * 0.035).toFixed(1)}" opacity="0.26" stroke-linecap="round" filter="url(#softBlur)"/>
+        <circle cx="${(ox + R * 1.28).toFixed(1)}" cy="${(oy - R * 0.62).toFixed(1)}" r="${(R * 0.055).toFixed(1)}" fill="${p.accent}" opacity="0.90"/>
+        <circle cx="${(ox + R * 1.28).toFixed(1)}" cy="${(oy - R * 0.62).toFixed(1)}" r="${(R * 0.18).toFixed(1)}" fill="${p.glow}" opacity="0.16" filter="url(#softBlur)"/>
+        ${pointStar(ox - R * 0.55, oy - R * 0.72, 10, 0.66)}`;
+    }
+
+    const metaSize = Math.max(9, Math.min(13, w * 0.021));
+    const metaY = Math.min(h * 0.085, 56);
+
+    return `
+<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="${p.bg1}"/>
+      <stop offset="0.55" stop-color="${p.bg2}"/>
+      <stop offset="1" stop-color="#05020C"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="${p.glow}" stop-opacity="0.88"/>
+      <stop offset="0.32" stop-color="${p.glow}" stop-opacity="0.38"/>
+      <stop offset="0.70" stop-color="${p.glow}" stop-opacity="0.07"/>
+      <stop offset="1" stop-color="${p.glow}" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb" cx="38%" cy="32%" r="72%">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="0.22" stop-color="${p.accent}" stop-opacity="0.82"/>
+      <stop offset="0.55" stop-color="${p.glow}" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="${p.bg2}" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="${p.accent}" stop-opacity="0.95"/>
+      <stop offset="0.45" stop-color="${p.glow}" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="${p.accent}" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${p.glow}" stop-opacity="0.55"/>
+      <stop offset="0.72" stop-color="${p.glow}" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="${p.glow}" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ribbonA" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="${p.glow}" stop-opacity="0"/>
+      <stop offset="0.28" stop-color="${p.glow}" stop-opacity="0.36"/>
+      <stop offset="0.52" stop-color="${p.accent}" stop-opacity="0.24"/>
+      <stop offset="0.76" stop-color="${p.glow}" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="${p.accent}" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ribbonB" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="${p.accent}" stop-opacity="0"/>
+      <stop offset="0.30" stop-color="${p.accent}" stop-opacity="0.26"/>
+      <stop offset="0.58" stop-color="${p.glow}" stop-opacity="0.22"/>
+      <stop offset="0.82" stop-color="${p.accent}" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="${p.glow}" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="fog" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="${p.accent}" stop-opacity="0.28"/>
+      <stop offset="0.55" stop-color="${p.glow}" stop-opacity="0.09"/>
+      <stop offset="1" stop-color="${p.glow}" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="50%" cy="44%" r="74%">
+      <stop offset="0.30" stop-color="#05020C" stop-opacity="0"/>
+      <stop offset="0.76" stop-color="#05020C" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#05020C" stop-opacity="0.68"/>
+    </radialGradient>
+    <filter id="softBlur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <filter id="bigBlur" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="30"/>
+    </filter>
+    <filter id="starGlow" x="-200%" y="-200%" width="500%" height="500%">
+      <feGaussianBlur stdDeviation="2.2"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.86" numOctaves="1" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+
+  <rect width="${w}" height="${h}" fill="url(#bg)"/>
+
+  ${haze}
+  ${ribbons}
+  <g>${stars}</g>
+  <g>${bokeh}</g>
+  <g>${beams}</g>
+
+  <g>${focal}</g>
+
+  <g filter="url(#starGlow)">${sparkles}</g>
+
+  <ellipse cx="${cx.toFixed(1)}" cy="${(h * 1.02).toFixed(1)}" rx="${(w * 0.82).toFixed(1)}" ry="${(h * 0.22).toFixed(1)}" fill="url(#fog)" opacity="0.75" filter="url(#bigBlur)"/>
+  <rect width="${w}" height="${h}" fill="url(#vignette)"/>
+  <rect width="${w}" height="${h}" filter="url(#grain)" opacity="0.05"/>
+
+  <text x="${(w * 0.055).toFixed(1)}" y="${metaY.toFixed(1)}"
+        font-family="Arial,'Helvetica Neue',sans-serif" font-size="${metaSize.toFixed(1)}"
+        font-weight="600" letter-spacing="${(w * 0.009).toFixed(1)}" fill="#F2EAFF" opacity="0.62">OUR BTS MEMORY</text>
+  <text x="${(w * 0.945).toFixed(1)}" y="${metaY.toFixed(1)}" text-anchor="end"
+        font-family="Arial,'Helvetica Neue',sans-serif" font-size="${(metaSize * 0.86).toFixed(1)}"
+        letter-spacing="${(w * 0.006).toFixed(1)}" fill="#F2EAFF" opacity="0.42">SEOUL · 2026</text>
+</svg>`;
+  }
+
+  /* ------------------------------------------------------------------
+     Small helpers
+  ------------------------------------------------------------------ */
+  function metaFor(category){
+    return CATEGORY_MAP.get(category) || CATEGORY_MAP.get('all');
+  }
+
+  function pad2(value){
+    return String(value).padStart(2, '0');
+  }
+
+  function activeTrack(){
+    return state.category === 'all' ? allGallery : memberTrack;
+  }
+
+  function activeCards(){
+    return Array.from(activeTrack().querySelectorAll('.photo-card'));
+  }
+
+  function updateCount(){
+    photoCountEl.textContent = pad2(activeCards().length);
+  }
+
+  function toast(message){
+    toastEl.textContent = message;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3000);
+  }
+
+  function titleFromFile(name){
+    let base = String(name || '').replace(/\.[^.]+$/, '');
+    base = base.replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+    if(!base) base = '未命名的回忆';
+    if(base.length > 38) base = base.slice(0, 38) + '…';
+    return base;
+  }
+
+  function isImageFile(file){
+    return file.type.startsWith('image/') ||
+      /\.(jpe?g|png|gif|webp|bmp|avif|heic|heif)$/i.test(file.name || '');
+  }
+
+  /* ------------------------------------------------------------------
+     Demo artwork
+  ------------------------------------------------------------------ */
+  function demoSrc(category, index){
+    const key = category + ':' + index;
+    if(demoCache.has(key)) return demoCache.get(key);
+
+    const item = DEMO_SETS[category][index];
+    const artwork = makeArtwork({
+      ...item,
+      palette:PALETTES[category]
+    });
+    const src = svgDataUri(artwork);
+    demoCache.set(key, src);
+    return src;
+  }
+
+  /* ------------------------------------------------------------------
+     Cards
+  ------------------------------------------------------------------ */
+  const NOTE_MAX_LENGTH = 160;
+  const NOTE_PLACEHOLDER = '你的每一句碎碎念，都有地方安放。';
+
+  /* 生成照片下方的心情注脚。display 与 textarea 二选一显示：
+     平时是毛玻璃文字，点击后原位换成无边框输入框。 */
+  function buildPhotoNote(note, recordId){
+    const editor = document.createElement('div');
+    editor.className = 'photo-note';
+    editor.dataset.noteFor = String(recordId);
+    editor.dataset.original = note || '';
+
+    const view = document.createElement('button');
+    view.type = 'button';
+    view.className = 'photo-note__view';
+    view.setAttribute('aria-label', '编辑这张照片的心情注脚');
+    view.innerHTML = `
+      <span class="photo-note__label">MOOD NOTE</span>
+      <span class="photo-note__text"></span>`;
+
+    const text = view.querySelector('.photo-note__text');
+    const input = document.createElement('textarea');
+    input.className = 'photo-note__input';
+    input.rows = 1;
+    input.maxLength = NOTE_MAX_LENGTH;
+    input.placeholder = NOTE_PLACEHOLDER;
+    input.hidden = true;
+    input.setAttribute('aria-label', '写心情注脚，按回车或点击别处保存');
+    input.setAttribute('aria-multiline', 'true');
+
+    const stateEl = document.createElement('span');
+    stateEl.className = 'photo-note__state';
+    stateEl.setAttribute('aria-live', 'polite');
+
+    editor.append(view, input, stateEl);
+    applyPhotoNote(editor, note || '');
+
+    // 注脚是卡片内部的交互区，不能触发卡片的大图预览。
+    const stopCardEvent = event => event.stopPropagation();
+    editor.addEventListener('pointerdown', stopCardEvent);
+    editor.addEventListener('click', stopCardEvent);
+    editor.addEventListener('keydown', stopCardEvent);
+
+    view.addEventListener('click', event => {
+      event.stopPropagation();
+      beginPhotoNoteEdit(editor);
+    });
+
+    input.addEventListener('input', () => resizePhotoNoteInput(editor));
+    input.addEventListener('keydown', event => {
+      if(event.key === 'Enter' && !event.shiftKey){
+        event.preventDefault();
+        input.blur(); // blur 会走统一保存逻辑
+      }else if(event.key === 'Escape'){
+        event.preventDefault();
+        editor.dataset.cancel = '1';
+        input.blur();
+      }
+      event.stopPropagation();
+    });
+    input.addEventListener('blur', () => commitPhotoNote(editor));
+
+    return editor;
+  }
+
+  /* 进入编辑态：显示 textarea，并把光标放到文字末尾。 */
+  function beginPhotoNoteEdit(editor){
+    if(editor.dataset.saving === '1' || editor.classList.contains('is-editing')) return;
+
+    const card = editor.closest('.photo-card');
+    const view = editor.querySelector('.photo-note__view');
+    const input = editor.querySelector('.photo-note__input');
+    const stateEl = editor.querySelector('.photo-note__state');
+    if(!card || !view || !input) return;
+
+    editor.dataset.original = card.dataset.note || '';
+    editor.classList.add('is-editing');
+    view.hidden = true;
+    input.hidden = false;
+    input.value = editor.dataset.original;
+    input.readOnly = false;
+    stateEl.textContent = '';
+    stateEl.classList.remove('is-error');
+    resizePhotoNoteInput(editor);
+
+    input.focus();
+    const end = input.value.length;
+    try{ input.setSelectionRange(end, end); }catch(_){}
+  }
+
+  /* textarea 随内容自动增高，最高 140px，超出后内部滚动。 */
+  function resizePhotoNoteInput(editor){
+    const input = editor.querySelector('.photo-note__input');
+    if(!input || input.hidden) return;
+    input.style.height = 'auto';
+    input.style.height = Math.min(input.scrollHeight, 140) + 'px';
+  }
+
+  /* 把备注写回显示态；空字符串显示柔和占位符。 */
+  function applyPhotoNote(editor, note){
+    const text = editor.querySelector('.photo-note__text');
+    if(!text) return;
+    const clean = String(note || '').trim().slice(0, NOTE_MAX_LENGTH);
+    text.textContent = clean || NOTE_PLACEHOLDER;
+    text.classList.toggle('is-empty', !clean);
+    editor.dataset.original = clean;
+  }
+
+  function finishPhotoNoteEdit(editor, note){
+    const view = editor.querySelector('.photo-note__view');
+    const input = editor.querySelector('.photo-note__input');
+    if(!view || !input) return;
+
+    applyPhotoNote(editor, note);
+    input.hidden = true;
+    input.style.height = '';
+    view.hidden = false;
+    editor.classList.remove('is-editing');
+    editor.dataset.cancel = '';
+  }
+
+  function noteState(editor, message, isError = false){
+    const stateEl = editor.querySelector('.photo-note__state');
+    if(!stateEl) return;
+    clearTimeout(editor._noteStateTimer);
+    stateEl.textContent = message;
+    stateEl.classList.toggle('is-error', isError);
+
+    if(message && !isError){
+      editor._noteStateTimer = setTimeout(() => {
+        stateEl.textContent = '';
+      }, 1800);
+    }
+  }
+
+  /* 保存流程：比较原值 → 写 IndexedDB → 更新卡片 / 灯箱 → 返回显示态。 */
+  async function commitPhotoNote(editor){
+    if(editor.dataset.saving === '1') return;
+
+    const input = editor.querySelector('.photo-note__input');
+    const card = editor.closest('.photo-card');
+    if(!input || !card) return;
+
+    const wasCanceled = editor.dataset.cancel === '1';
+    editor.dataset.cancel = '';
+
+    if(wasCanceled){
+      finishPhotoNoteEdit(editor, card.dataset.note || '');
+      return;
+    }
+
+    const nextNote = String(input.value || '').trim().slice(0, NOTE_MAX_LENGTH);
+    const previousNote = card.dataset.note || '';
+    if(nextNote === previousNote){
+      finishPhotoNoteEdit(editor, previousNote);
+      return;
+    }
+
+    const recordId = Number(editor.dataset.noteFor);
+    if(!Number.isFinite(recordId)){
+      noteState(editor, '这张示例图没有数据库记录，无法保存', true);
+      return;
+    }
+
+    editor.dataset.saving = '1';
+    input.readOnly = true;
+    noteState(editor, '保存中…');
+
+    try{
+      await updatePhotoNote(recordId, nextNote);
+
+      card.dataset.note = nextNote;
+      card.setAttribute(
+        'aria-label',
+        '查看大图：' + (card.dataset.title || '') +
+        (nextNote ? '，备注：' + nextNote : '')
+      );
+
+      const overlayNote = card.querySelector('.cp-card__note');
+      if(overlayNote) overlayNote.textContent = nextNote;
+
+      // 如果灯箱正停在这张照片，同步更新底部注脚。
+      if(lightbox.classList.contains('open') && activeCards()[currentIndex] === card){
+        lbNote.textContent = nextNote;
+        lbNote.hidden = !nextNote;
+      }
+
+      finishPhotoNoteEdit(editor, nextNote);
+      noteState(editor, '已保存');
+    }catch(err){
+      console.error('心情注脚保存失败：', err);
+      noteState(editor, '保存失败，请重试', true);
+      input.readOnly = false;
+      input.focus();
+    }finally{
+      editor.dataset.saving = '0';
+    }
+  }
+
+  function buildPhotoCard({
+    src, title, alt, width, height, delay = 0,
+    kind = 'demo', category = 'all', recordId = null, eyebrow = 'BTS MEMORY', note = ''
+  }){
+    const card = document.createElement('figure');
+    card.className = 'photo-card' +
+      (category === CP_CATEGORY_ID ? ' cp-card' : '') +
+      (recordId != null ? ' has-note' : '');
+    card.dataset.title = title;
+    card.dataset.kind = kind;
+    card.dataset.category = category;
+    card.dataset.note = note || '';
+    if(recordId != null) card.dataset.recordId = String(recordId);
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', '查看大图：' + title + (note ? '，备注：' + note : ''));
+    if(delay) card.style.animationDelay = delay + 'ms';
+
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = alt;
+    img.width = width;
+    img.height = height;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.draggable = false;
+
+    const overlay = document.createElement('div');
+    overlay.className = 'photo-overlay';
+
+    const eyebrowEl = document.createElement('span');
+    eyebrowEl.className = 'overlay-eyebrow';
+    eyebrowEl.textContent = eyebrow;
+
+    const titleEl = document.createElement('span');
+    titleEl.className = 'overlay-title';
+    titleEl.textContent = title;
+
+    const hint = document.createElement('span');
+    hint.className = 'overlay-hint';
+    hint.textContent = '点击查看大图';
+
+    overlay.append(eyebrowEl, titleEl);
+
+    // 示例图没有 IndexedDB 记录，保留原来的封面小字；
+    // 已上传照片则使用下方的可编辑「心情注脚」，避免同一句备注出现两次。
+    if(note && recordId == null){
+      const noteEl = document.createElement('span');
+      noteEl.className = 'cp-card__note';
+      noteEl.textContent = note;
+      overlay.append(noteEl);
+    }
+
+    overlay.append(hint);
+
+    // 图片和遮罩单独包一层，方便把心情注脚放在照片下方，
+    // 同时保持图片原始比例，不被瀑布流拉伸。
+    const media = document.createElement('div');
+    media.className = 'photo-card__media';
+    media.append(img, overlay);
+    card.append(media);
+
+    // 只有真正存进 IndexedDB 的照片才有 recordId，才能编辑并持久化注脚。
+    // 示例图是内置 SVG，没有数据库记录，因此不提供可编辑注脚。
+    if(recordId != null){
+      card.append(buildPhotoNote(note, recordId));
+    }
+
+    // 双人卡片保留一个常驻的 JK × V 小徽标，和单人区做视觉区分。
+    if(category === CP_CATEGORY_ID){
+      const badge = document.createElement('span');
+      badge.className = 'cp-card__badge';
+      badge.textContent = 'JK × V';
+      badge.setAttribute('aria-hidden', 'true');
+      card.append(badge);
+    }
+
+    if(recordId != null){
+      const deleteBtn = document.createElement('button');
+      deleteBtn.type = 'button';
+      deleteBtn.className = 'card-delete';
+      deleteBtn.dataset.deleteId = String(recordId);
+      deleteBtn.title = '删除这张回忆';
+      deleteBtn.setAttribute('aria-label', '删除回忆：' + title);
+      deleteBtn.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>
+        </svg>`;
+      deleteBtn.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        requestDelete(card);
+      });
+      card.append(deleteBtn);
+    }
+
+    return card;
+  }
+
+  function makeAddCard(category){
+    const meta = metaFor(category);
+    const isCp = category === CP_CATEGORY_ID;
+    const place = isCp ? '正泰 CP 星轨' : (category === 'all' ? '全员区' : meta.label + ' 专属区');
+
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'add-card' + (category === 'all' ? '' : ' carousel-add') + (isCp ? ' cp-add-card' : '');
+    card.dataset.addCategory = category;
+    card.setAttribute('aria-label', '添加双人回忆照片到' + place);
+    card.innerHTML = `
+      <span class="add-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      </span>
+      <span class="add-title">${isCp ? '收藏双人瞬间' : '添加回忆'}</span>
+      <span class="add-hint">${isCp ? 'JK × V · 点击上传双人合照' : '加入 ' + place + ' · 点击或拖拽'}</span>
+      <span class="add-sub">JPG · PNG · WEBP · 支持多选</span>`;
+
+    card.addEventListener('click', () => openFilePicker(category));
+    bindDrop(card, category);
+    return card;
+  }
+
+  function bindDrop(card, category){
+    ['dragenter', 'dragover'].forEach(type => {
+      card.addEventListener(type, event => {
+        event.preventDefault();
+        event.stopPropagation();
+        card.classList.add('is-dragging');
+      });
+    });
+
+    ['dragleave', 'drop'].forEach(type => {
+      card.addEventListener(type, event => {
+        event.preventDefault();
+        event.stopPropagation();
+        if(type === 'dragleave' && event.relatedTarget && card.contains(event.relatedTarget)) return;
+        card.classList.remove('is-dragging');
+      });
+    });
+
+    card.addEventListener('drop', event => {
+      const files = event.dataTransfer && event.dataTransfer.files;
+      if(files && files.length){
+        handleFiles(files, category, cpNoteDraft(category));
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Category rendering
+  ------------------------------------------------------------------ */
+  function sortedRecords(records){
+    return records
+      .filter(record => record && record.blob && Number(record.width) > 0 && Number(record.height) > 0)
+      .sort((a, b) =>
+        (b.createdAt || 0) - (a.createdAt || 0) ||
+        (b.id || 0) - (a.id || 0)
+      );
+  }
+
+  function releaseObjectUrls(track){
+    if(!URL || typeof URL.revokeObjectURL !== 'function') return;
+    track.querySelectorAll('img[src^="blob:"]').forEach(img => {
+      try{
+        URL.revokeObjectURL(img.src);
+      }catch(err){
+        // 浏览器已经释放时忽略
+      }
+    });
+  }
+
+  function renderCategory(category, records){
+    const track = category === 'all' ? allGallery : memberTrack;
+    releaseObjectUrls(track);
+    track.textContent = '';
+    track.appendChild(makeAddCard(category));
+
+    const saved = sortedRecords(records);
+    saved.forEach((record, index) => {
+      let src;
+      try{
+        src = URL.createObjectURL(record.blob);
+      }catch(err){
+        console.warn('本地照片预览创建失败：', err);
+        return;
+      }
+
+      const title = record.title || titleFromFile(record.name);
+      track.appendChild(buildPhotoCard({
+        src,
+        title,
+        alt: title,
+        width: record.width,
+        height: record.height,
+        delay: Math.min(index * 45, 260),
+        kind: 'saved',
+        category,
+        recordId: record.id,
+        eyebrow: 'BTS MEMORY',
+        note: record.note || ''
+      }));
+    });
+
+    DEMO_SETS[category].forEach((item, index) => {
+      track.appendChild(buildPhotoCard({
+        src: demoSrc(category, index),
+        title: item.title,
+        alt: item.title + '，' + metaFor(category).label + '专属区示例图',
+        width: ART_WIDTH,
+        height: item.height,
+        delay: 110 + index * 55,
+        kind: 'demo',
+        category,
+        eyebrow: 'DEMO MEMORY',
+        note: item.note || ''
+      }));
+    });
+
+    updateCount();
+
+    if(category !== 'all'){
+      memberTrack.scrollLeft = 0;
+      scheduleCarouselUpdate();
+    }
+  }
+
+  function setActiveNav(category){
+    navButtons.forEach(button => {
+      const active = button.dataset.category === category;
+      button.classList.toggle('is-active', active);
+      if(active){
+        button.setAttribute('aria-current', 'page');
+      }else{
+        button.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  async function showCategory(category, { initial = false } = {}){
+    if(!CATEGORY_MAP.has(category)) category = 'all';
+    if(!initial && category === state.category) return;
+
+    closeActionSheet({ restoreFocus:false });
+    closeLightbox();
+    stopCarouselMomentum();
+    cancelCarouselLongPress();
+    state.category = category;
+    state.pendingCategory = category;
+    state.loadToken += 1;
+    const token = state.loadToken;
+    const meta = metaFor(category);
+
+    setActiveNav(category);
+
+    allView.hidden = category !== 'all';
+    memberView.hidden = category === 'all';
+
+    const isCp = category === CP_CATEGORY_ID;
+    memberView.classList.toggle('is-cp', isCp);
+    document.body.classList.toggle('is-cp-view', isCp);
+    cpNoteBar.hidden = !isCp;
+    memberView.setAttribute('aria-label', isCp ? '正泰双人 CP 相册' : '成员专属相册');
+
+    viewEyebrow.textContent = meta.eyebrow;
+    viewTitle.textContent = category === 'all'
+      ? '全员区'
+      : (isCp ? '正泰 CP 星轨' : meta.label + ' 专属区');
+    viewSubtitle.textContent = meta.subtitle;
+    carouselHint.textContent = isMobileLayout()
+      ? (isCp ? '左右滑动 · 轻点看大图 · 长按更多' : '左右滑动 · 轻点看大图 · 长按更多')
+      : '左右滑动 · 浏览 ' + (isCp ? '正泰' : meta.label) + ' 的专属回忆';
+    viewUploadBtn.setAttribute('aria-label', '添加照片到' + meta.label);
+    uploadBtn.setAttribute('aria-label', '添加照片到' + meta.label);
+    document.title = (category === 'all' ? '全员区' : (isCp ? '正泰 CP 星轨' : meta.label + ' 专属区')) + ' · OUR BTS MEMORY';
+
+    renderCategory(category, []);
+    if(category === 'all'){
+      allGallery.scrollTop = 0;
+    }else{
+      memberTrack.scrollLeft = 0;
+      scheduleCarouselUpdate();
+    }
+
+    state.loadPromise = readCategoryPhotos(category)
+      .then(records => {
+        if(token !== state.loadToken) return;
+        renderCategory(category, records);
+      })
+      .catch(err => {
+        console.warn('本地相册读取失败：', err);
+        if(token !== state.loadToken) return;
+        toast('本地相册读取失败，当前显示示例回忆');
+      })
+      .finally(() => {
+        if(token === state.loadToken) state.loadPromise = null;
+      });
+  }
+
+  /* ------------------------------------------------------------------
+     Carousel
+  ------------------------------------------------------------------ */
+  function updateCarousel(){
+    if(state.category === 'all') return;
+
+    const max = memberTrack.scrollWidth - memberTrack.clientWidth;
+    const left = memberTrack.scrollLeft;
+    const ratio = max > 0 ? Math.min(1, Math.max(0, left / max)) : 0;
+
+    carouselProgress.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+    carouselPrev.disabled = max <= 4 || left <= 4;
+    carouselNext.disabled = max <= 4 || left >= max - 4;
+  }
+
+  function scheduleCarouselUpdate(){
+    if(carouselFrame) cancelAnimationFrame(carouselFrame);
+    carouselFrame = requestAnimationFrame(() => {
+      carouselFrame = 0;
+      updateCarousel();
+    });
+  }
+
+  function scrollCarousel(direction){
+    const firstCard = memberTrack.querySelector('.photo-card');
+    const styles = getComputedStyle(memberTrack);
+    const gap = parseFloat(styles.columnGap || styles.gap || '18') || 18;
+    const step = firstCard
+      ? firstCard.getBoundingClientRect().width + gap
+      : Math.max(240, memberTrack.clientWidth * 0.8);
+
+    memberTrack.scrollBy({ left: direction * step, behavior:'smooth' });
+  }
+
+  /* ------------------------------------------------------------------
+     Carousel touch drag + inertia
+  ------------------------------------------------------------------ */
+  function carouselMax(){
+    return Math.max(0, memberTrack.scrollWidth - memberTrack.clientWidth);
+  }
+
+  function carouselStep(){
+    const firstCard = memberTrack.querySelector('.photo-card, .carousel-add');
+    if(!firstCard) return Math.max(1, memberTrack.clientWidth);
+    const styles = getComputedStyle(memberTrack);
+    const gap = parseFloat(styles.columnGap || styles.gap || '8') || 8;
+    return firstCard.getBoundingClientRect().width + gap;
+  }
+
+  function stopCarouselMomentum(){
+    if(carouselMomentumFrame){
+      cancelAnimationFrame(carouselMomentumFrame);
+      carouselMomentumFrame = 0;
+    }
+    memberTrack.classList.remove('is-dragging');
+  }
+
+  function snapCarouselToNearest(){
+    if(state.category === 'all') return;
+    const max = carouselMax();
+    if(max <= 1) return;
+
+    const step = carouselStep();
+    const target = Math.max(0, Math.min(max, Math.round(memberTrack.scrollLeft / step) * step));
+    const reduced = typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if(typeof memberTrack.scrollTo === 'function'){
+      memberTrack.scrollTo({ left:target, behavior: reduced ? 'auto' : 'smooth' });
+    }else{
+      memberTrack.scrollLeft = target;
+    }
+  }
+
+  function startCarouselMomentum(initialVelocity){
+    if(state.category === 'all') return;
+
+    const max = carouselMax();
+    if(max <= 1){ snapCarouselToNearest(); return; }
+
+    let velocity = Math.max(-2.4, Math.min(2.4, initialVelocity));
+    if(Math.abs(velocity) < 0.04){ snapCarouselToNearest(); return; }
+
+    stopCarouselMomentum();
+    let lastTime = performance.now();
+
+    const tick = now => {
+      const dt = Math.min(34, Math.max(8, now - lastTime));
+      lastTime = now;
+
+      let next = memberTrack.scrollLeft + velocity * dt;
+      if(next <= 0){ next = 0; velocity = 0; }
+      if(next >= max){ next = max; velocity = 0; }
+
+      memberTrack.scrollLeft = next;
+      velocity *= Math.pow(0.94, dt / 16.67);
+
+      if(Math.abs(velocity) > 0.03 && next > 0 && next < max){
+        carouselMomentumFrame = requestAnimationFrame(tick);
+      }else{
+        carouselMomentumFrame = 0;
+        snapCarouselToNearest();
+      }
+    };
+
+    carouselMomentumFrame = requestAnimationFrame(tick);
+  }
+
+  function cancelCarouselLongPress(){
+    if(longPressTimer){
+      clearTimeout(longPressTimer);
+      longPressTimer = 0;
+    }
+    longPressCard = null;
+  }
+
+  function handleCarouselTouchStart(event){
+    if(state.category === 'all' || !isMobileLayout() || event.touches.length !== 1) return;
+    const target = event.target;
+    if(target && target.closest && target.closest('.card-delete')) return;
+
+    stopCarouselMomentum();
+    const touch = event.touches[0];
+    carouselTouch = {
+      startX:touch.clientX,
+      startY:touch.clientY,
+      lastX:touch.clientX,
+      lastTime:performance.now(),
+      startScroll:memberTrack.scrollLeft,
+      velocity:0,
+      horizontal:false,
+      vertical:false,
+      moved:0
+    };
+
+    const card = target && target.closest ? target.closest('.photo-card') : null;
+    if(card && !card.classList.contains('is-removing')){
+      cancelCarouselLongPress();
+      longPressCard = card;
+      longPressTimer = setTimeout(() => {
+        longPressTimer = 0;
+        const pressed = longPressCard;
+        longPressCard = null;
+        if(!pressed || !carouselTouch || carouselTouch.horizontal || carouselTouch.vertical) return;
+        carouselTouch = null;
+        memberTrack.classList.remove('is-dragging');
+        suppressTrackClickUntil = Date.now() + 700;
+        openActionSheet(pressed);
+      }, 520);
+    }
+  }
+
+  function handleCarouselTouchMove(event){
+    const info = carouselTouch;
+    if(!info || event.touches.length !== 1) return;
+
+    const touch = event.touches[0];
+    const dx = touch.clientX - info.startX;
+    const dy = touch.clientY - info.startY;
+
+    if(Math.abs(dx) > 8 || Math.abs(dy) > 8){
+      cancelCarouselLongPress();
+    }
+
+    if(info.vertical) return;
+
+    if(!info.horizontal){
+      if(Math.abs(dy) > 8 && Math.abs(dy) >= Math.abs(dx)){
+        info.vertical = true;
+        return;
+      }
+      if(Math.abs(dx) < 8 || Math.abs(dx) <= Math.abs(dy)) return;
+      info.horizontal = true;
+      memberTrack.classList.add('is-dragging');
+    }
+
+    if(event.cancelable) event.preventDefault();
+
+    const max = carouselMax();
+    memberTrack.scrollLeft = Math.max(0, Math.min(max, info.startScroll - dx));
+
+    const now = performance.now();
+    const dt = now - info.lastTime;
+    if(dt > 0) info.velocity = (info.lastX - touch.clientX) / dt;
+    info.lastX = touch.clientX;
+    info.lastTime = now;
+    info.moved = Math.max(info.moved, Math.abs(dx));
+
+    if(info.moved > 8) suppressTrackClickUntil = Date.now() + 420;
+  }
+
+  function handleCarouselTouchEnd(){
+    cancelCarouselLongPress();
+    const info = carouselTouch;
+    carouselTouch = null;
+    if(!info) return;
+
+    memberTrack.classList.remove('is-dragging');
+
+    if(info.horizontal){
+      if(info.moved > 8) suppressTrackClickUntil = Date.now() + 420;
+      startCarouselMomentum(info.velocity);
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     IndexedDB
+  ------------------------------------------------------------------ */
+  const DB_NAME = 'bts-memory-album';
+  const DB_VERSION = 2;
+  const PHOTO_STORE = 'photos';
+  let albumDBPromise = null;
+
+  function openAlbumDB(){
+    if(albumDBPromise) return albumDBPromise;
+
+    albumDBPromise = new Promise((resolve, reject) => {
+      if(typeof indexedDB === 'undefined' || !indexedDB){
+        reject(new Error('IndexedDB is not supported'));
+        return;
+      }
+
+      let request;
+      try{
+        request = indexedDB.open(DB_NAME, DB_VERSION);
+      }catch(err){
+        reject(err);
+        return;
+      }
+
+      request.onupgradeneeded = () => {
+        const db = request.result;
+        const tx = request.transaction;
+        let store;
+
+        if(!db.objectStoreNames.contains(PHOTO_STORE)){
+          store = db.createObjectStore(PHOTO_STORE, {
+            keyPath:'id',
+            autoIncrement:true
+          });
+        }else{
+          store = tx.objectStore(PHOTO_STORE);
+        }
+
+        if(!store.indexNames.contains('createdAt')){
+          store.createIndex('createdAt', 'createdAt');
+        }
+        if(!store.indexNames.contains('category')){
+          store.createIndex('category', 'category');
+        }
+
+        // 旧版本没有 category，迁移到“全员区”，避免历史照片消失。
+        const cursorRequest = store.openCursor();
+        cursorRequest.onsuccess = () => {
+          const cursor = cursorRequest.result;
+          if(!cursor) return;
+
+          const record = cursor.value;
+          if(!record.category){
+            record.category = 'all';
+            try{
+              cursor.update(record);
+            }catch(err){
+              console.warn('旧照片分类迁移失败：', err);
+            }
+          }
+          cursor.continue();
+        };
+      };
+
+      request.onsuccess = () => {
+        const db = request.result;
+        db.onversionchange = () => db.close();
+        resolve(db);
+      };
+      request.onerror = () => reject(request.error || new Error('IndexedDB open failed'));
+      request.onblocked = () => reject(new Error('IndexedDB open blocked'));
+    });
+
+    albumDBPromise.catch(() => {
+      albumDBPromise = null;
+    });
+
+    return albumDBPromise;
+  }
+
+  function readAllPhotos(){
+    return openAlbumDB().then(db => new Promise((resolve, reject) => {
+      let rows = [];
+      let tx;
+
+      try{
+        tx = db.transaction(PHOTO_STORE, 'readonly');
+      }catch(err){
+        reject(err);
+        return;
+      }
+
+      const request = tx.objectStore(PHOTO_STORE).getAll();
+      request.onsuccess = () => { rows = request.result || []; };
+      request.onerror = () => reject(request.error || new Error('IndexedDB read failed'));
+
+      tx.oncomplete = () => resolve(rows);
+      tx.onerror = () => reject(tx.error || new Error('IndexedDB read failed'));
+      tx.onabort = () => reject(tx.error || new Error('IndexedDB read aborted'));
+    }));
+  }
+
+  function writeSavedPhotos(records){
+    return openAlbumDB().then(db => new Promise((resolve, reject) => {
+      let tx;
+
+      try{
+        tx = db.transaction(PHOTO_STORE, 'readwrite');
+      }catch(err){
+        reject(err);
+        return;
+      }
+
+      const store = tx.objectStore(PHOTO_STORE);
+      const ids = new Array(records.length);
+      try{
+        records.forEach((record, index) => {
+          const request = store.add(record);
+          request.onsuccess = () => { ids[index] = request.result; };
+        });
+      }catch(err){
+        try{ tx.abort(); }catch(_){}
+        reject(err);
+        return;
+      }
+
+      tx.oncomplete = () => resolve(ids);
+      tx.onerror = () => reject(tx.error || new Error('IndexedDB write failed'));
+      tx.onabort = () => reject(tx.error || new Error('IndexedDB write aborted'));
+    }));
+  }
+
+  /* 只更新一条照片记录的 note 字段，不重写 blob / 分类 / 时间。
+     照片对象仓库是 schemaless 的，因此新增 note 不需要升级 DB_VERSION。 */
+  function updatePhotoNote(recordId, note){
+    const id = Number(recordId);
+    if(!Number.isFinite(id)) return Promise.reject(new Error('Invalid photo id'));
+
+    const clean = String(note || '').trim().slice(0, NOTE_MAX_LENGTH);
+
+    return openAlbumDB().then(db => new Promise((resolve, reject) => {
+      let tx;
+      let failed = false;
+
+      const fail = err => {
+        if(failed) return;
+        failed = true;
+        try{ tx.abort(); }catch(_){}
+        reject(err);
+      };
+
+      try{
+        tx = db.transaction(PHOTO_STORE, 'readwrite');
+      }catch(err){
+        reject(err);
+        return;
+      }
+
+      tx.oncomplete = () => { if(!failed) resolve(); };
+      tx.onerror = () => { if(!failed) reject(tx.error || new Error('IndexedDB note update failed')); };
+      tx.onabort = () => { if(!failed) reject(tx.error || new Error('IndexedDB note update aborted')); };
+
+      try{
+        const store = tx.objectStore(PHOTO_STORE);
+        const getRequest = store.get(id);
+
+        getRequest.onsuccess = () => {
+          const record = getRequest.result;
+          if(!record){
+            fail(new Error('Photo not found'));
+            return;
+          }
+          record.note = clean;
+          try{
+            store.put(record);
+          }catch(err){
+            fail(err);
+          }
+        };
+        getRequest.onerror = () => fail(getRequest.error || new Error('IndexedDB note read failed'));
+      }catch(err){
+        fail(err);
+      }
+    }));
+  }
+
+  function deleteSavedPhoto(recordId){
+    const id = Number(recordId);
+    if(!Number.isFinite(id)) return Promise.reject(new Error('Invalid photo id'));
+
+    return openAlbumDB().then(db => new Promise((resolve, reject) => {
+      let tx;
+
+      try{
+        tx = db.transaction(PHOTO_STORE, 'readwrite');
+      }catch(err){
+        reject(err);
+        return;
+      }
+
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error || new Error('IndexedDB delete failed'));
+      tx.onabort = () => reject(tx.error || new Error('IndexedDB delete aborted'));
+
+      try{
+        tx.objectStore(PHOTO_STORE).delete(id);
+      }catch(err){
+        try{ tx.abort(); }catch(_){}
+        reject(err);
+      }
+    }));
+  }
+
+  function readCategoryPhotos(category){
+    return readAllPhotos().then(rows => {
+      const filtered = rows.filter(record => {
+        if(!record || !record.blob || !(Number(record.width) > 0) || !(Number(record.height) > 0)) return false;
+        return (record.category || 'all') === category;
+      });
+      return filtered;
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Upload
+  ------------------------------------------------------------------ */
+  function readFileAsDataURL(file){
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(reader.error || new Error('read failed'));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function getImageSize(src){
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve({ width: img.naturalWidth, height: img.naturalHeight });
+      img.onerror = () => reject(new Error('image decode failed'));
+      img.src = src;
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     正泰 CP 备注
+     备注只作为 IndexedDB 记录的一个普通字段保存，不改数据库结构。
+  ------------------------------------------------------------------ */
+  function cpNoteDraft(category = state.category){
+    if(category !== CP_CATEGORY_ID || !cpNoteInput) return '';
+    return String(cpNoteInput.value || '').trim().slice(0, 80);
+  }
+
+  function updateCpNoteCount(){
+    if(!cpNoteInput || !cpNoteCount) return;
+    cpNoteCount.textContent = cpNoteInput.value.length + ' / 80';
+  }
+
+  function clearCpNote(){
+    if(!cpNoteInput) return;
+    cpNoteInput.value = '';
+    updateCpNoteCount();
+  }
+
+  function openFilePicker(category){
+    const target = CATEGORY_MAP.has(category) ? category : state.category;
+    state.pendingCategory = target;
+    state.pendingNote = cpNoteDraft(target);
+    fileInput.value = '';
+    fileInput.click();
+  }
+
+  async function handleFiles(fileList, category, noteOverride){
+    const targetCategory = CATEGORY_MAP.has(category) ? category : state.category;
+    const note = String(noteOverride != null ? noteOverride : cpNoteDraft(targetCategory))
+      .trim()
+      .slice(0, 80);
+    const all = Array.from(fileList || []);
+    if(!all.length) return;
+
+    if(state.isReading){
+      toast('正在读取上一批照片，请稍等…');
+      return;
+    }
+
+    const images = all.filter(isImageFile);
+    if(!images.length){
+      toast('请选择图片文件（JPG / PNG / WEBP）');
+      return;
+    }
+
+    state.isReading = true;
+
+    try{
+      if(state.loadPromise) await state.loadPromise.catch(() => {});
+
+      toast(images.length > 1 ? `正在读取 ${images.length} 张照片…` : '正在读取照片…');
+
+      const loaded = await Promise.all(images.map(async file => {
+        try{
+          const src = await readFileAsDataURL(file);
+          if(!src) return null;
+          const size = await getImageSize(src);
+          if(!size.width || !size.height) return null;
+          return { file, src, size };
+        }catch(err){
+          return null;
+        }
+      }));
+
+      const valid = loaded.filter(Boolean);
+      const skipped = all.length - valid.length;
+
+      if(!valid.length){
+        toast('照片读取失败，换几张试试吧');
+        return;
+      }
+
+      const createdAt = Date.now();
+      const records = valid.map((entry, index) => ({
+        name: entry.file.name || 'memory',
+        title: titleFromFile(entry.file.name),
+        type: entry.file.type || 'image/*',
+        size: entry.file.size || 0,
+        width: entry.size.width,
+        height: entry.size.height,
+        category: targetCategory,
+        note,
+        createdAt: createdAt + (valid.length - 1 - index),
+        blob: entry.file
+      }));
+
+      let persisted = true;
+      let savedIds = [];
+      try{
+        savedIds = await writeSavedPhotos(records);
+      }catch(err){
+        persisted = false;
+        console.warn('本地相册保存失败：', err);
+      }
+
+      if(state.category === targetCategory){
+        const track = activeTrack();
+        const fragment = document.createDocumentFragment();
+
+        valid.forEach((entry, index) => {
+          const title = titleFromFile(entry.file.name);
+          fragment.appendChild(buildPhotoCard({
+            src: entry.src,
+            title,
+            alt: title,
+            width: entry.size.width,
+            height: entry.size.height,
+            delay: Math.min(index * 60, 260),
+            kind: 'saved',
+            category: targetCategory,
+            recordId: persisted ? savedIds[index] : null,
+            eyebrow: targetCategory === CP_CATEGORY_ID ? 'JK × V · DUO MEMORY' : 'BTS MEMORY',
+            note
+          }));
+        });
+
+        const firstPhoto = track.querySelector('.photo-card');
+        track.insertBefore(fragment, firstPhoto);
+        updateCount();
+        if(targetCategory !== 'all') scheduleCarouselUpdate();
+      }
+
+      if(targetCategory === CP_CATEGORY_ID) clearCpNote();
+
+      const meta = metaFor(targetCategory);
+      const place = targetCategory === 'all' ? '全员区' : meta.label + ' 专属区';
+      const skippedNote = skipped > 0 ? `，跳过 ${skipped} 个文件` : '';
+      const savedNote = `已保存 ${valid.length} 张到「${place}」`;
+      const activeNote = state.category === targetCategory
+        ? '，刷新后仍会保留'
+        : '，切换分类即可查看';
+
+      toast(persisted
+        ? savedNote + activeNote + skippedNote
+        : `已添加 ${valid.length} 张回忆，但本地保存失败${skippedNote}`);
+    }finally{
+      state.isReading = false;
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     Lightbox
+  ------------------------------------------------------------------ */
+  function applyLightboxTransform(){
+    const moving = lbScale > 1.001 || Math.abs(lbTx) > 0.5 || Math.abs(lbTy) > 0.5;
+    lbImage.style.transform = moving
+      ? `translate3d(${lbTx.toFixed(2)}px, ${lbTy.toFixed(2)}px, 0) scale(${lbScale.toFixed(3)})`
+      : '';
+    lbImage.classList.toggle('is-zoomed', lbScale > 1.01);
+  }
+
+  function clampLightboxPan(){
+    if(lbScale <= 1.01){
+      lbTx = 0;
+      lbTy = 0;
+      return;
+    }
+    const width = lbImage.clientWidth || 0;
+    const height = lbImage.clientHeight || 0;
+    const maxX = Math.max(0, (width * lbScale - width) / 2);
+    const maxY = Math.max(0, (height * lbScale - height) / 2);
+    lbTx = Math.max(-maxX, Math.min(maxX, lbTx));
+    lbTy = Math.max(-maxY, Math.min(maxY, lbTy));
+  }
+
+  function resetLightboxView(){
+    lbScale = 1;
+    lbTx = 0;
+    lbTy = 0;
+    lbGesture = null;
+    lightbox.classList.add('is-gesturing');
+    applyLightboxTransform();
+    if(lbFigure){
+      lbFigure.style.transform = '';
+      lbFigure.style.opacity = '';
+    }
+    requestAnimationFrame(() => lightbox.classList.remove('is-gesturing'));
+  }
+
+  function beginLightboxPinch(touches){
+    if(!touches || touches.length < 2) return;
+    const first = touches[0];
+    const second = touches[1];
+    const distance = Math.hypot(
+      second.clientX - first.clientX,
+      second.clientY - first.clientY
+    );
+    if(distance < 10) return;
+
+    if(lbFigure){
+      lbFigure.style.transform = '';
+      lbFigure.style.opacity = '';
+    }
+    const rect = lbImage.getBoundingClientRect();
+    lbGesture = {
+      mode:'pinch',
+      startDistance:distance,
+      startScale:lbScale,
+      startTx:lbTx,
+      startTy:lbTy,
+      centerX:rect.left + rect.width / 2,
+      centerY:rect.top + rect.height / 2
+    };
+    lightbox.classList.add('is-gesturing');
+  }
+
+  function handleLightboxTouchStart(event){
+    if(event.target.closest && event.target.closest('.lb-close, .lb-nav')) return;
+
+    if(event.touches.length === 2){
+      beginLightboxPinch(event.touches);
+      return;
+    }
+    if(event.touches.length !== 1) return;
+
+    const touch = event.touches[0];
+    if(lbScale > 1.01){
+      lbGesture = {
+        mode:'pan',
+        startX:touch.clientX,
+        startY:touch.clientY,
+        startTx:lbTx,
+        startTy:lbTy,
+        moved:0
+      };
+    }else{
+      lbGesture = {
+        mode:'swipe',
+        startX:touch.clientX,
+        startY:touch.clientY,
+        dx:0,
+        dy:0
+      };
+    }
+    lightbox.classList.add('is-gesturing');
+  }
+
+  function handleLightboxTouchMove(event){
+    const gesture = lbGesture;
+    if(!gesture) return;
+
+    if(event.touches.length >= 2){
+      if(gesture.mode !== 'pinch'){
+        beginLightboxPinch(event.touches);
+        return;
+      }
+      const first = event.touches[0];
+      const second = event.touches[1];
+      const distance = Math.hypot(
+        second.clientX - first.clientX,
+        second.clientY - first.clientY
+      );
+      if(distance < 1) return;
+
+      const scale = Math.max(1, Math.min(4, gesture.startScale * distance / gesture.startDistance));
+      const ratio = scale / gesture.startScale;
+      const middleX = (first.clientX + second.clientX) / 2;
+      const middleY = (first.clientY + second.clientY) / 2;
+
+      lbScale = scale;
+      lbTx = gesture.startTx + (middleX - gesture.centerX) * (1 - ratio);
+      lbTy = gesture.startTy + (middleY - gesture.centerY) * (1 - ratio);
+      clampLightboxPan();
+      applyLightboxTransform();
+      if(event.cancelable) event.preventDefault();
+      return;
+    }
+
+    if(event.touches.length !== 1) return;
+    const touch = event.touches[0];
+
+    if(gesture.mode === 'pinch'){
+      gesture.mode = 'pan';
+      gesture.startX = touch.clientX;
+      gesture.startY = touch.clientY;
+      gesture.startTx = lbTx;
+      gesture.startTy = lbTy;
+      gesture.moved = 0;
+    }
+
+    if(gesture.mode === 'pan'){
+      lbTx = gesture.startTx + (touch.clientX - gesture.startX);
+      lbTy = gesture.startTy + (touch.clientY - gesture.startY);
+      gesture.moved = Math.max(
+        gesture.moved || 0,
+        Math.abs(touch.clientX - gesture.startX) + Math.abs(touch.clientY - gesture.startY)
+      );
+      clampLightboxPan();
+      applyLightboxTransform();
+      if(event.cancelable) event.preventDefault();
+      return;
+    }
+
+    const dx = touch.clientX - gesture.startX;
+    const dy = touch.clientY - gesture.startY;
+    gesture.dx = dx;
+    gesture.dy = dy;
+
+    if(gesture.mode === 'swipe' && dy > 10 && Math.abs(dy) > Math.abs(dx) * 1.1){
+      gesture.mode = 'dismiss';
+    }
+
+    if(gesture.mode === 'dismiss'){
+      gesture.dy = Math.max(0, dy);
+      if(lbFigure){
+        lbFigure.style.transform = `translate3d(0, ${(gesture.dy * 0.42).toFixed(2)}px, 0)`;
+        lbFigure.style.opacity = String(Math.max(0.35, 1 - gesture.dy / 420));
+      }
+      if(event.cancelable) event.preventDefault();
+      return;
+    }
+
+    if(Math.abs(dx) > 8 || Math.abs(dy) > 8){
+      if(event.cancelable) event.preventDefault();
+    }
+  }
+
+  function handleLightboxTouchEnd(event){
+    const gesture = lbGesture;
+    if(!gesture) return;
+
+    if(gesture.mode === 'pinch'){
+      if(event.touches.length === 1){
+        const touch = event.touches[0];
+        lbGesture = {
+          mode:'pan',
+          startX:touch.clientX,
+          startY:touch.clientY,
+          startTx:lbTx,
+          startTy:lbTy,
+          moved:0
+        };
+        return;
+      }
+      lbGesture = null;
+      lightbox.classList.remove('is-gesturing');
+      if(lbScale < 1.06){
+        resetLightboxView();
+      }else{
+        clampLightboxPan();
+        applyLightboxTransform();
+      }
+      lbSuppressClickUntil = Date.now() + 320;
+      return;
+    }
+
+    lbGesture = null;
+    lightbox.classList.remove('is-gesturing');
+
+    if(gesture.mode === 'pan'){
+      clampLightboxPan();
+      applyLightboxTransform();
+      if((gesture.moved || 0) > 8) lbSuppressClickUntil = Date.now() + 320;
+      return;
+    }
+
+    if(gesture.mode === 'dismiss'){
+      if(gesture.dy > 85){
+        lbSuppressClickUntil = Date.now() + 420;
+        closeLightbox();
+      }else{
+        if(lbFigure){
+          lbFigure.style.transform = '';
+          lbFigure.style.opacity = '';
+        }
+      }
+      return;
+    }
+
+    if(lbFigure){
+      lbFigure.style.transform = '';
+      lbFigure.style.opacity = '';
+    }
+    if(Math.abs(gesture.dx || 0) > 10 || Math.abs(gesture.dy || 0) > 10){
+      lbSuppressClickUntil = Date.now() + 320;
+    }
+    if(Math.abs(gesture.dx || 0) > 55 && Math.abs(gesture.dx) > Math.abs(gesture.dy || 0) * 1.2){
+      stepLightbox(gesture.dx < 0 ? 1 : -1);
+    }
+  }
+
+  function handleLightboxTouchCancel(){
+    lbGesture = null;
+    lightbox.classList.remove('is-gesturing');
+    if(lbFigure){
+      lbFigure.style.transform = '';
+      lbFigure.style.opacity = '';
+    }
+    clampLightboxPan();
+    applyLightboxTransform();
+  }
+
+  function paintLightbox(){
+    const cards = activeCards();
+    const card = cards[currentIndex];
+    if(!card) return;
+
+    const img = card.querySelector('img');
+    const nextSrc = img.currentSrc || img.src;
+    const sameSrc = lbImage.src === nextSrc;
+    if(sameSrc){
+      lbImage.classList.add('is-ready');
+    }else{
+      lbImage.classList.remove('is-ready');
+      lbImage.src = nextSrc;
+      if(lbImage.complete) lbImage.classList.add('is-ready');
+    }
+
+    lbImage.alt = img.alt || card.dataset.title || '';
+    lbTitle.textContent = card.dataset.title || '';
+    const note = card.dataset.note || '';
+    lbNote.textContent = note;
+    lbNote.hidden = !note;
+    lbCounter.textContent =
+      pad2(currentIndex + 1) + ' / ' + pad2(cards.length);
+
+    const multiple = cards.length > 1;
+    lbPrev.hidden = !multiple;
+    lbNext.hidden = !multiple;
+  }
+
+  function openLightbox(card){
+    const cards = activeCards();
+    const index = cards.indexOf(card);
+    if(index < 0) return;
+
+    currentIndex = index;
+    lastFocused = card;
+    lbSuppressClickUntil = 0;
+    resetLightboxView();
+    paintLightbox();
+
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('lightbox-open');
+
+    requestAnimationFrame(() => lbClose.focus({ preventScroll:true }));
+  }
+
+  function closeLightbox(){
+    if(!lightbox.classList.contains('open')) return;
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('lightbox-open');
+    resetLightboxView();
+    if(lastFocused && document.contains(lastFocused)){
+      lastFocused.focus({ preventScroll:true });
+    }
+  }
+
+  function stepLightbox(delta){
+    const cards = activeCards();
+    if(cards.length < 2) return;
+    currentIndex = (currentIndex + delta + cards.length) % cards.length;
+    resetLightboxView();
+    paintLightbox();
+  }
+
+  function trapFocus(event){
+    const focusables = Array.from(
+      lightbox.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])')
+    ).filter(element => !element.hidden && element.offsetParent !== null);
+
+    if(!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+
+    if(event.shiftKey && document.activeElement === first){
+      event.preventDefault();
+      last.focus();
+    }else if(!event.shiftKey && document.activeElement === last){
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     Touch action sheet
+  ------------------------------------------------------------------ */
+  function isMobileLayout(){
+    return typeof window.matchMedia === 'function' &&
+      window.matchMedia('(max-width: 760px)').matches;
+  }
+
+  function closeActionSheet({ restoreFocus = true } = {}){
+    if(!actionSheet.classList.contains('open')) return;
+
+    actionSheet.classList.remove('open');
+    actionSheet.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('sheet-open');
+
+    const previous = sheetLastFocused;
+    sheetCard = null;
+    sheetLastFocused = null;
+
+    if(restoreFocus && previous && document.contains(previous)){
+      previous.focus({ preventScroll:true });
+    }
+  }
+
+  function openActionSheet(card){
+    if(!card) return;
+    if(!isMobileLayout()){
+      openLightbox(card);
+      return;
+    }
+    if(deleteDialog.classList.contains('open')) return;
+    if(lightbox.classList.contains('open')) closeLightbox();
+
+    sheetCard = card;
+    sheetLastFocused = card;
+    sheetTitle.textContent = card.dataset.title || '这张回忆';
+
+    const hasRecord = card.dataset.recordId != null && card.dataset.recordId !== '';
+    sheetDelete.hidden = !hasRecord;
+
+    actionSheet.classList.add('open');
+    actionSheet.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('sheet-open');
+    requestAnimationFrame(() => sheetView.focus({ preventScroll:true }));
+  }
+
+  function openCard(card){
+    if(card) openLightbox(card);
+  }
+
+  function trapSheetFocus(event){
+    const focusables = Array.from(
+      actionSheet.querySelectorAll('button:not([disabled])')
+    ).filter(element => !element.hidden && element.offsetParent !== null);
+
+    if(!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+
+    if(event.shiftKey && document.activeElement === first){
+      event.preventDefault();
+      last.focus();
+    }else if(!event.shiftKey && document.activeElement === last){
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     Delete confirmation
+  ------------------------------------------------------------------ */
+  function closeDeleteDialog({ restoreFocus = true, force = false } = {}){
+    if(!deleteDialog.classList.contains('open')) return;
+    if(isDeleting && !force) return;
+
+    deleteDialog.classList.remove('open');
+    deleteDialog.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('delete-open');
+
+    isDeleting = false;
+    deleteConfirm.disabled = false;
+    deleteCancel.disabled = false;
+    deleteConfirm.textContent = '删除回忆';
+
+    pendingDeleteCard = null;
+    const previous = deleteLastFocused;
+    deleteLastFocused = null;
+
+    if(restoreFocus){
+      if(previous && document.contains(previous) && !previous.closest('.is-removing')){
+        previous.focus({ preventScroll:true });
+      }else{
+        const fallback = activeTrack().querySelector('.add-card, .photo-card');
+        if(fallback) fallback.focus({ preventScroll:true });
+      }
+    }
+  }
+
+  function requestDelete(card){
+    if(!card || isDeleting || deleteDialog.classList.contains('open')) return;
+
+    if(actionSheet.classList.contains('open')) closeActionSheet({ restoreFocus:false });
+
+    const id = Number(card.dataset.recordId);
+    if(!Number.isFinite(id)){
+      toast('这条回忆没有可删除的本地记录');
+      return;
+    }
+
+    if(lightbox.classList.contains('open')) closeLightbox();
+
+    pendingDeleteCard = card;
+    deleteLastFocused = card.querySelector('.card-delete') || card;
+
+    const title = card.dataset.title || '这张回忆';
+    deleteText.textContent = '确定要删除“' + title + '”这张回忆吗？删除后将无法恢复。';
+    deleteConfirm.disabled = false;
+    deleteCancel.disabled = false;
+    deleteConfirm.textContent = '删除回忆';
+
+    deleteDialog.classList.add('open');
+    deleteDialog.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('delete-open');
+    requestAnimationFrame(() => deleteCancel.focus({ preventScroll:true }));
+  }
+
+  function trapDeleteFocus(event){
+    const focusables = Array.from(
+      deleteDialog.querySelectorAll('button:not([disabled])')
+    ).filter(element => !element.hidden && element.offsetParent !== null);
+
+    if(!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+
+    if(event.shiftKey && document.activeElement === first){
+      event.preventDefault();
+      last.focus();
+    }else if(!event.shiftKey && document.activeElement === last){
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  function releaseCardUrl(card){
+    const img = card.querySelector('img');
+    if(img && /^blob:/.test(img.src) && typeof URL !== 'undefined' && URL.revokeObjectURL){
+      URL.revokeObjectURL(img.src);
+    }
+  }
+
+  function removeCardWithAnimation(card){
+    if(!card || !card.isConnected) return;
+
+    card.style.animationDelay = '0ms';
+    card.classList.add('is-removing');
+    card.setAttribute('aria-hidden', 'true');
+
+    let removed = false;
+    const finish = () => {
+      if(removed) return;
+      removed = true;
+      releaseCardUrl(card);
+      card.remove();
+      updateCount();
+      if(state.category !== 'all') scheduleCarouselUpdate();
+
+      const fallback = activeTrack().querySelector('.add-card, .photo-card');
+      if(fallback) fallback.focus({ preventScroll:true });
+    };
+
+    card.addEventListener('animationend', finish, { once:true });
+    setTimeout(finish, 650);
+  }
+
+  async function confirmDelete(){
+    if(!pendingDeleteCard || isDeleting) return;
+
+    const card = pendingDeleteCard;
+    const id = Number(card.dataset.recordId);
+    if(!Number.isFinite(id)){
+      toast('这条回忆没有可删除的本地记录');
+      return;
+    }
+
+    isDeleting = true;
+    deleteConfirm.disabled = true;
+    deleteCancel.disabled = true;
+    deleteConfirm.textContent = '删除中…';
+
+    try{
+      await deleteSavedPhoto(id);
+      closeDeleteDialog({ restoreFocus:false, force:true });
+      removeCardWithAnimation(card);
+      toast('已删除这张回忆');
+    }catch(err){
+      console.warn('删除回忆失败', err);
+      toast('删除失败，请稍后重试');
+      isDeleting = false;
+      deleteConfirm.disabled = false;
+      deleteCancel.disabled = false;
+      deleteConfirm.textContent = '删除回忆';
+      deleteConfirm.focus({ preventScroll:true });
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     Events
+  ------------------------------------------------------------------ */
+  categoryNav.addEventListener('click', event => {
+    const button = event.target.closest('.category-pill');
+    if(!button) return;
+    showCategory(button.dataset.category);
+  });
+
+  uploadBtn.addEventListener('click', () => openFilePicker(state.category));
+  viewUploadBtn.addEventListener('click', () => openFilePicker(state.category));
+
+  if(cpNoteInput){
+    cpNoteInput.addEventListener('input', updateCpNoteCount);
+    updateCpNoteCount();
+  }
+
+  fileInput.addEventListener('change', event => {
+    const files = event.target.files ? Array.from(event.target.files) : [];
+    const category = state.pendingCategory || state.category;
+    const note = state.pendingNote || '';
+    state.pendingNote = '';
+    fileInput.value = '';
+    handleFiles(files, category, note);
+  });
+
+  [allGallery, memberTrack].forEach(track => {
+    track.addEventListener('click', event => {
+      if(event.target.closest('.card-delete, .photo-note')) return;
+      const card = event.target.closest('.photo-card');
+      if(card) openCard(card);
+    });
+
+    track.addEventListener('click', event => {
+      if(Date.now() < suppressTrackClickUntil){
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    }, true);
+
+    track.addEventListener('keydown', event => {
+      if(event.target.closest('.card-delete, .photo-note')) return;
+      const card = event.target.closest('.photo-card');
+      if(!card) return;
+      if(event.key === 'Enter' || event.key === ' '){
+        event.preventDefault();
+        openCard(card);
+      }
+    });
+  });
+
+  deleteCancel.addEventListener('click', () => closeDeleteDialog());
+  deleteConfirm.addEventListener('click', confirmDelete);
+
+  deleteDialog.addEventListener('click', event => {
+    if(event.target === deleteDialog || event.target.hasAttribute('data-delete-close')){
+      closeDeleteDialog();
+    }
+  });
+
+  document.addEventListener('keydown', event => {
+    if(!deleteDialog.classList.contains('open')) return;
+
+    if(event.key === 'Escape'){
+      event.preventDefault();
+      closeDeleteDialog();
+    }else if(event.key === 'Tab'){
+      trapDeleteFocus(event);
+    }
+  });
+
+  carouselPrev.addEventListener('click', () => scrollCarousel(-1));
+  carouselNext.addEventListener('click', () => scrollCarousel(1));
+
+  memberTrack.addEventListener('scroll', scheduleCarouselUpdate, { passive:true });
+  window.addEventListener('resize', scheduleCarouselUpdate, { passive:true });
+
+  memberTrack.addEventListener('keydown', event => {
+    if(event.key === 'ArrowLeft' || event.key === 'ArrowRight'){
+      event.preventDefault();
+      scrollCarousel(event.key === 'ArrowLeft' ? -1 : 1);
+    }
+  });
+
+  memberTrack.addEventListener('touchstart', handleCarouselTouchStart, { passive:true });
+  memberTrack.addEventListener('touchmove', handleCarouselTouchMove, { passive:false });
+  memberTrack.addEventListener('touchend', handleCarouselTouchEnd, { passive:true });
+  memberTrack.addEventListener('touchcancel', handleCarouselTouchEnd, { passive:true });
+  memberTrack.addEventListener('contextmenu', event => {
+    if(event.target.closest('.photo-card')) event.preventDefault();
+  });
+
+  sheetView.addEventListener('click', () => {
+    const card = sheetCard;
+    if(!card) return;
+    closeActionSheet({ restoreFocus:false });
+    openLightbox(card);
+  });
+
+  sheetDelete.addEventListener('click', () => {
+    const card = sheetCard;
+    if(!card) return;
+    closeActionSheet({ restoreFocus:false });
+    requestDelete(card);
+  });
+
+  sheetCancel.addEventListener('click', () => closeActionSheet());
+
+  actionSheet.addEventListener('click', event => {
+    if(event.target === actionSheet || event.target.hasAttribute('data-sheet-close')){
+      closeActionSheet();
+    }
+  });
+
+  document.addEventListener('keydown', event => {
+    if(!actionSheet.classList.contains('open')) return;
+
+    if(event.key === 'Escape'){
+      event.preventDefault();
+      closeActionSheet();
+    }else if(event.key === 'Tab'){
+      trapSheetFocus(event);
+    }
+  });
+
+  lbClose.addEventListener('click', closeLightbox);
+  lbPrev.addEventListener('click', () => stepLightbox(-1));
+  lbNext.addEventListener('click', () => stepLightbox(1));
+
+  lightbox.addEventListener('click', event => {
+    const isControl = event.target.closest && event.target.closest('.lb-close, .lb-nav');
+    if(!isControl && Date.now() < lbSuppressClickUntil){
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+    if(event.target === lightbox || event.target.hasAttribute('data-close')){
+      closeLightbox();
+    }
+  });
+
+  lbImage.addEventListener('load', () => lbImage.classList.add('is-ready'));
+  lbImage.addEventListener('error', () => lbImage.classList.add('is-ready'));
+
+  document.addEventListener('keydown', event => {
+    if(!lightbox.classList.contains('open')) return;
+
+    if(event.key === 'Escape'){
+      event.preventDefault();
+      closeLightbox();
+    }else if(event.key === 'ArrowLeft'){
+      event.preventDefault();
+      stepLightbox(-1);
+    }else if(event.key === 'ArrowRight'){
+      event.preventDefault();
+      stepLightbox(1);
+    }else if(event.key === 'Tab'){
+      trapFocus(event);
+    }
+  });
+
+  lightbox.addEventListener('touchstart', handleLightboxTouchStart, { passive:true });
+  lightbox.addEventListener('touchmove', handleLightboxTouchMove, { passive:false });
+  lightbox.addEventListener('touchend', handleLightboxTouchEnd, { passive:true });
+  lightbox.addEventListener('touchcancel', handleLightboxTouchCancel, { passive:true });
+
+  window.addEventListener('dragover', event => event.preventDefault());
+  window.addEventListener('drop', event => event.preventDefault());
+
+  /* ------------------------------------------------------------------
+     Init
+  ------------------------------------------------------------------ */
+  showCategory('all', { initial:true });
+})();
+
+</script>
+</body>
+</html>
